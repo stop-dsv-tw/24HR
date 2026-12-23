@@ -268,7 +268,7 @@
 <section class="screen" data-screen="1">
   <div class="strip s-trig"><span class="tag">STEP 2　法定觸發</span>
     <h2>24 小時必要安置指標</h2>
-    <p class="em">勾到任何一項,即須啟動緊急安置。單一觸發、不計分。灰區項目先按「判別」確認算不算成立,再勾。</p>
+    <p class="em">勾到任何一項,即開啟安置評估。單一觸發、不計分;要不要安置,接著看返家可行性與 STEP 3 危機覆判。灰區項目先按「判別」確認算不算成立,再勾。</p>
   </div>
   <div class="result info" id="trigNote"></div>
   <div id="trigList"></div>
@@ -616,7 +616,7 @@ function ind5Scaffold(){
   '</div>'+
   '<div class="ind5-need" id="ind5-need" style="display:none">↑ 請先選一個主要驅動,才給判定。</div>'+
   '<div class="ind5-result" id="ind5-result" style="display:none"></div>'+
-  '<div class="ind5-refs">① 實證　② 實務觀察　③ 製作者推論。<b>閾值為製作者自訂、非官方量表。</b><br>參考:Sanchez, Speck &amp; Patrician (2019), J Pediatr Nurs; Reid (2014), Crim Behav Ment Health 24(5); IICSA (2022) Final Report; Casey (2025) National Audit on Group-based CSE; NSPCC Learning, Protecting children from sexual exploitation.</div>';
+  '<div class="ind5-refs">① 實證　② 實務觀察　③ 製作者推論。<b>閾值為製作者自訂、非官方量表。</b><br>參考:Sanchez, Speck &amp; Patrician (2019), J Pediatr Nurs; Reid (2016), Sex Abuse 28(6); IICSA (2022) Final Report; Casey (2025) National Audit on Group-based CSE; NSPCC Learning, Protecting children from sexual exploitation.</div>';
 }
 function wireInd5(){
   var lb=document.getElementById('ind5-listB'),la=document.getElementById('ind5-listA');
@@ -752,7 +752,7 @@ function renderCv(){
   box.appendChild(alt);
   box.appendChild(el('<div class="face">高度條件(任一成立 → 翻盤建議安置)</div>'));
   FANPAN_HI.forEach(function(it){box.appendChild(optRow(it,'c-flip','fan'));});
-  box.appendChild(el('<div class="face">中度情形(跨 2 個面向以上 → 翻盤建議安置)</div>'));
+  box.appendChild(el('<div class="face">中度情形(跨 2 個面向以上 → 須督導確認)</div>'));
   var lastFace='';
   FANPAN_MID.forEach(function(it){
     if(it.face!==lastFace){box.appendChild(el('<div class="face" style="color:var(--ink3);font-weight:600">· '+it.face+'面向</div>'));lastFace=it.face;}
