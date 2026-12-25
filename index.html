@@ -117,7 +117,7 @@
   .seg button.on{background:var(--route);border-color:var(--route);color:#fff}
   .note-box{background:var(--tex-bg);border:1px solid var(--tex-line);border-radius:9px;padding:10px 12px;font-size:12.5px;color:#7A5A10;line-height:1.5;margin-top:8px}
   .abcwrap{margin-top:10px;padding:12px;background:#F7F9FB;border:1px solid var(--line2);border-radius:10px}
-  .propnone-btn{margin-top:12px;width:100%；border:1.5px solid var(--ok-line);background:var(--ok-bg);border-radius:9px;padding:11px 10px;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ok);cursor:pointer;line-height:1.45}
+  .propnone-btn{margin-top:12px;width:100%;border:1.5px solid var(--ok-line);background:var(--ok-bg);border-radius:9px;padding:11px 10px;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ok);cursor:pointer;line-height:1.45}
   .propnone-btn:active{background:#dcefe2}
   .ind5-reframe{font-size:11.5px;color:var(--ink2);background:#F2EEF8;border:1px solid #DDD2EC;border-radius:8px;padding:9px 11px;margin:4px 0 10px;line-height:1.5}
   .ind5-sub{font-size:11.5px;font-weight:800;margin:13px 0 6px}
@@ -183,7 +183,10 @@
   .chip.on{background:var(--ok);border-color:var(--ok);color:#fff}
 
   .draft-lbl{font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:.4px;margin:8px 2px 6px}
-  .draft{width:100%；min-height:230px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink);background:#FBFCFD;resize:vertical}
+  .unlist-fields{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;margin-top:8px}
+  .unlist-fields label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:10px 0 4px}
+  .unlist-fields textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:9px;font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);resize:vertical}
+  .draft{width:100%;min-height:230px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink);background:#FBFCFD;resize:vertical}
   .copybar{display:flex;gap:8px;margin-top:8px}
   .btn{flex:1;border:none;border-radius:9px;padding:12px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer}
   .btn-pri{background:var(--ink);color:#fff} .btn-sec{background:#fff;border:1.5px solid var(--line);color:var(--ink2)}
@@ -308,8 +311,21 @@
     <p>上半是即時判斷結果（畫面用），下半是留白草稿（可複製貼進紀錄）。畫面上的提醒不會帶進草稿。全程本機運算，工具內輸入的內容不會上傳，僅匿名統計瀏覽次數。</p>
   </div>
   <div class="recov" id="protectBox">
-    <div class="rl">列為保護個案要件（數位手冊 · 任一成立即建議列為；達安置者必列）</div>
+    <div class="rl">列為保護個案要件（數位手冊 · 任一成立原則列為；達安置者必列）</div>
     <div id="protectList"></div>
+    <div id="unlistBox" style="display:none">
+      <div class="opt c-flag" id="unlistOpt"><div class="opt-h"><div class="box"></div>
+        <div class="opt-txt"><div class="opt-title">要件成立，但評估不列為保護個案<span class="pill flag">須寫明</span></div>
+        <div style="font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5">限純數位案，且未達安置、不需督導確認。要寫明成立哪一項、為什麼不列、風險由誰接；沒寫齊就照原則列為保護個案。此為製作者自訂規則。</div></div></div></div>
+      <div class="unlist-fields" id="unlistFields" style="display:none">
+        <div id="unlistItems" style="font-size:13px;line-height:1.6"></div>
+        <label for="unlistWhy">為什麼不列為保護個案</label>
+        <textarea id="unlistWhy" placeholder="寫具體事實，只寫「家庭保護力佳」不夠"></textarea>
+        <label for="unlistWho">這項風險由誰接、做什麼</label>
+        <textarea id="unlistWho" placeholder="例：學校輔導室每週會談，家長管理帳號"></textarea>
+        <div class="result" id="unlistResult" role="status"></div>
+      </div>
+    </div>
   </div>
   <div class="sumbox" id="sumBox"></div>
   <div class="draft-lbl">留白草稿（＿＿處由社工自行填寫案情）</div>
@@ -421,7 +437,7 @@ var REDFLAG=[
 ];
 
 var PROTECT=[
-  {c:"O1",t:"有成年人涉入",mini:"<b>試行中|成年身分的證據強度</b><br>・已證實（身分資料、警方查證、本人承認並有佐證）：勾選。<br>・合理研判（2 項以上獨立資料指向成年，如照片或視訊、職業、駕車、共同友人指認）：勾選，寫明依據。<br>・僅單方說法（只有兒少陳述或對方自稱，無佐證）：由社工判斷勾不勾，寫明依據，續查年齡，不因此結案。<br>對方規避年齡查證，列為危險訊號。其他要件有 1 項成立，照樣列為保護個案。<br>證據等級：③ 製作者推論，無實證研究或官方規定支持。"},
+  {c:"O1",t:"有成年人涉入",mini:"<b>試行中|成年身分的證據強度</b><br>・已證實（身分資料、警方查證、本人承認並有佐證）：勾選。<br>・合理研判（2 項以上獨立資料指向成年，如照片或視訊、職業、駕車、共同友人指認）：勾選，寫明依據。<br>・僅單方說法（只有兒少陳述或對方自稱，無佐證）：由社工判斷勾不勾，寫明依據，續查年齡，不因此結案。<br>對方規避年齡查證，列為危險訊號。其他要件有 1 項成立，原則上仍列為保護個案。<br>證據等級：③ 製作者推論，無實證研究或官方規定支持。"},
   {c:"O2",t:"遭到誘拐、脅迫或勒索"},
   {c:"O3",t:"兒少無法行使同意能力（如心智障礙）"},
   {c:"O4",t:"影像內容不符兒少身心發展階段，或涉及暴力（如 9 歲兒童自慰）"},
@@ -456,7 +472,7 @@ var IBSA=[
  ]}
 ];
 
-var state={caseType:'',prop:'',pa:{},pb:{},pc:{},status:'',route:{},trig:{},ret:{},peerPerp:false,planWeak:false,fan:{},altCarer:false,tex:{},red:{},prot:{},ibsa:{},recov:{},ind5:{b:{},a:{},driver:''},step:0};
+var state={caseType:'',prop:'',pa:{},pb:{},pc:{},status:'',route:{},trig:{},ret:{},peerPerp:false,planWeak:false,fan:{},altCarer:false,tex:{},red:{},prot:{},unlist:{on:false,why:'',who:''},ibsa:{},recov:{},ind5:{b:{},a:{},driver:''},step:0};
 function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild;}
 
 function renderRoute(){
@@ -489,6 +505,9 @@ function propResult(){
   }
   return '';
 }
+function pendingText(){
+  return any(state.pa)?'影像達門檻但未見剝削要素，疑自拍/合意，先釐清有無隱藏誘騙/脅迫/散布':'有剝削要素但影像未達門檻，先釐清有無其他影像、語音或物品，以及誘騙是否仍在進行';
+}
 function showEl(id,on){var e=document.getElementById(id);if(e)e.style.display=on?'':'none';}
 function placedStatus(){return state.status==='已安置'||state.status==='感化';}
 function evalRoute(){
@@ -514,7 +533,7 @@ function evalRoute(){
   var contact=(r.q2==='yes'),vuln=(r.q1==='yes');
   var tlabel={'實體':'實體接觸型','數位':'數位網路型','兼具':'實體+數位'}[ct];
   var parts=[];
-  parts.push('屬性：'+(pr==='待確認'?'待確認（影像達門檻但未見剝削要素，疑自拍/合意，須再釐清）':'屬性剝削'));
+  parts.push('屬性：'+(pr==='待確認'?'待確認（'+pendingText()+'）':'屬性剝削'));
   if(state.status){
     parts.push('狀態：'+{'在家':'在家/社區','已安置':'已在安置中','感化':'感化教育/矯正中'}[state.status]);
     if(state.status==='已安置')parts.push('已安置 → 不重複啟動緊急安置，改評現安置是否足以因應本案，返家可行性不適用');
@@ -658,7 +677,7 @@ function evalTrig(){
   var keys=Object.keys(state.trig).filter(function(k){return state.trig[k];});
   var res=document.getElementById('trigResult');
   if(keys.length){res.className='result warn show';
-    res.innerHTML='<b>已觸發安置評估（'+keys.length+' 項：'+keys.join('、')+'）。</b><div class="sub">觸發不等於必須安置——接著判家庭能否保護，決定「安置」或「列為保護個案後帶回」。</div>';}
+    res.innerHTML='<b>已觸發安置評估（'+keys.length+' 項：'+keys.join('、')+'）。</b><div class="sub">觸發不等於必須安置——接著判家庭能否保護，決定「安置」或「帶回」；列保與否在 STEP 5 判斷。</div>';}
   else res.classList.remove('show');
   updateRet();
 }
@@ -697,7 +716,7 @@ function updateRet(){
   note.className='result';note.classList.remove('show');note.innerHTML='';
   bias.style.display='block';list.style.display='';
   if(state.planWeak){res.className='result warn show';res.innerHTML='<b>安全計畫成效堪慮 → 督導確認。</b><div class="sub">家長有意願但成效/能力受限，不自動帶回；提報督導權衡加強家處遇後帶回，或安置。</div>';}
-  else if(retViable()){res.className='result calm show';res.innerHTML='<b>保護條件具備 → 可帶回。</b><div class="sub">列為保護個案+返家，敘事須載明不安置理由。'+(state.peerPerp?'同儕/同校案：接觸由校方分班、校安、禁接觸約定管理，校外/線上接觸一併納管。':'')+'</div>';}
+  else if(retViable()){res.className='result calm show';res.innerHTML='<b>保護條件具備 → 可帶回。</b><div class="sub">'+(state.caseType==='數位'?'純數位案是否列為保護個案，在 STEP 5 依要件判斷':'列為保護個案+返家')+'，敘事須載明不安置理由。'+(state.peerPerp?'同儕/同校案：接觸由校方分班、校安、禁接觸約定管理，校外/線上接觸一併納管。':'')+'</div>';}
   else{res.className='result fire show';res.innerHTML='<b>保護條件未齊 → 傾向安置。</b><div class="sub">家長出面有能力、有具體安全計畫、加害人已無法接觸，三者齊備才宜帶回。</div>';}
 }
 function decision(){
@@ -711,8 +730,11 @@ function decision(){
   else if(fired&&rv)broughtBack=true;
   else if(fired&&!rv)place=true;
   var physical=(state.caseType==='實體'||state.caseType==='兼具');
-  var pa=protAny(),listed=reframe||place||superviseOut||pa||physical;
-  return {s:s,fired:fired,rv:rv,placed:placed,reframe:reframe,supervise:superviseOut,broughtBack:broughtBack,place:place,pa:pa,physical:physical,listed:listed};
+  var pa=protAny(),must=reframe||place||superviseOut||physical;
+  var canUnlist=pa&&!must&&state.caseType==='數位';
+  var unlisted=canUnlist&&unlistReady();
+  var listed=must||(pa&&!unlisted);
+  return {canUnlist:canUnlist,unlisted:unlisted,s:s,fired:fired,rv:rv,placed:placed,reframe:reframe,supervise:superviseOut,broughtBack:broughtBack,place:place,pa:pa,physical:physical,listed:listed};
 }
 
 function optRow(it,cls,bucket,extraPill){
@@ -825,6 +847,32 @@ function renderProtect(){
   var box=document.getElementById('protectList');if(!box)return;box.innerHTML='';
   PROTECT.forEach(function(it){box.appendChild(optRow(it,'c-flip','prot'));});
 }
+function protTexts(){return PROTECT.filter(function(it){return state.prot[it.c];}).map(function(it){return it.t;});}
+function unlistReady(){var u=state.unlist;return !!(u.on&&u.why.trim()&&u.who.trim());}
+function endStop(s){return s.trim().replace(/[。．.；;，,\s]+$/,'');}
+function renderUnlist(){
+  var o=document.getElementById('unlistOpt');
+  o.classList.toggle('sel',state.unlist.on);
+  document.getElementById('unlistWhy').value=state.unlist.why;
+  document.getElementById('unlistWho').value=state.unlist.who;
+}
+function wireUnlist(){
+  var o=document.getElementById('unlistOpt');
+  o.querySelector('.box').innerHTML=CHK;
+  o.querySelector('.opt-h').addEventListener('click',function(){state.unlist.on=!state.unlist.on;renderUnlist();buildSummary();});
+  [['unlistWhy','why'],['unlistWho','who']].forEach(function(x){
+    document.getElementById(x[0]).addEventListener('input',function(){state.unlist[x[1]]=this.value;buildSummary();});
+  });
+}
+function updateUnlist(d){
+  showEl('unlistBox',d.canUnlist);
+  showEl('unlistFields',d.canUnlist&&state.unlist.on);
+  if(!d.canUnlist||!state.unlist.on)return;
+  document.getElementById('unlistItems').textContent='成立要件：'+protTexts().join('、');
+  var res=document.getElementById('unlistResult');
+  res.className='result show '+(d.unlisted?'calm':'warn');
+  res.innerHTML=d.unlisted?'<b>已寫齊，結論改為不列為保護個案。</b>':'<b>還沒寫齊，結論維持列為保護個案。</b>';
+}
 function protAny(){return PROTECT.some(function(it){return state.prot[it.c];});}
 function dispInfo(d){
   if(d.reframe)return {txt:(state.status==='感化'?'維持矯正處遇 · 銜接出所後追蹤':'維持/調整現安置'),cls:'reframe'};
@@ -840,6 +888,7 @@ function buildSummary(){
   var contact=(r.q2==='yes'),vuln=(r.q1==='yes'),pr=propResult();
   var trigKeys=Object.keys(state.trig).filter(function(k){return state.trig[k];});
   var d=decision(),s=d.s;
+  updateUnlist(d);
   function line(k,v,cls){box.appendChild(el('<div class="sum-line '+(cls||'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'));}
   var tlabel={'實體':'實體接觸型','數位':'數位網路型','兼具':'實體+數位'}[state.caseType]||'（未選）';
 
@@ -850,8 +899,9 @@ function buildSummary(){
 
   var di=dispInfo(d);
   box.appendChild(el('<div class="conclusion '+di.cls+'"><div class="big">'+di.txt+'</div><div class="mid">'+(d.listed?'列為保護個案':'不列為保護個案')+'</div>'+
-    (pr==='待確認'?'<div class="sm">屬性待確認：影像達門檻但未見剝削要素，疑自拍/合意，先釐清有無隱藏誘騙/脅迫/散布。</div>':'')+'</div>'));
+    (pr==='待確認'?'<div class="sm">屬性待確認：'+pendingText()+'。</div>':'')+'</div>'));
 
+  if(d.unlisted)line('不列保說明','成立要件：'+protTexts().join('、')+'。理由與承接已填，見草稿。');
   line('案件型態',tlabel);
   line('案件性質',!routeDone?'（快篩未完成）':((contact?'涉性交/猥褻接觸，走減述':'不走減述')+(vuln?'；競合兒少權法最佳利益':'')));
   if(state.status)line('當前狀態',{'在家':'在家/社區','已安置':'已在安置中（返家可行性不適用）','感化':'感化教育/矯正中（緊急安置不適用）'}[state.status]);
@@ -875,6 +925,10 @@ function buildSummary(){
   buildDraft();
 }
 function buildDraft(){
+  if(propResult()==='非屬'){
+    document.getElementById('draft').value='六、本案後續處置\n本案經評估非屬兒少性剝削，理由：＿＿＿＿。24 小時安置流程不適用，依需求轉介＿＿＿＿。';
+    return;
+  }
   var trigTexts=[];
   TRIG.forEach(function(g){g.items.forEach(function(it){if(state.trig[it.c])trigTexts.push(it.t);});});
   var d=decision();
@@ -900,7 +954,9 @@ function buildDraft(){
   var disp;
   if(d.reframe)disp=(state.status==='感化'?'兒少現於感化教育/矯正中，緊急安置不適用；本案以性剝削被害處遇、列為保護個案，並銜接感化期間及出所後之安全計畫與追蹤為主。':'兒少現於安置中，不重複啟動緊急安置；評估現安置是否足以因應本案風險（加害人能否接觸、是否需調整安置層級或類型），並列為保護個案續處遇。');
   else if(d.place)disp='評估有安置需求，啟動緊急安置。';
+  else if(d.supervise&&!state.planWeak)disp='本案有須督導確認之家庭或人身安全因素，提報督導共同確認後續處置（加強家庭處遇後帶回 或 安置）。';
   else if(d.supervise)disp='家長有保護意願惟安全計畫成效/能力堪慮，提報督導共同確認後續處置（加強家庭處遇後帶回 或 安置）。';
+  else if(d.unlisted)disp='成立要件為〔'+protTexts().join('、')+'〕，不列為保護個案之理由：'+endStop(state.unlist.why)+'。上開風險之承接：'+endStop(state.unlist.who)+'。交付案〔父／母〕或其他適當之人帶回，如有新增散布、威脅、再次接觸或自傷情形，重新通報並評估列為保護個案。';
   else if(d.broughtBack&&d.listed)disp='評估家庭具保護功能，列為保護個案後交付案〔父／母〕或其他適當之人帶回，開案輔導追蹤。';
   else if(d.broughtBack)disp='評估家庭具保護功能，且未達性剝削保護個案要件（O1–O6 未成立），交付案〔父／母〕或其他適當之人帶回，不列為保護個案，轉介相關資源處理。影像散布部分協助移除，並留意是否升高為性勒索或再犯；如有，回歸性剝削保護程序。';
   else if(d.listed)disp='交付案〔父／母〕或其他適當之人帶回，開案輔導追蹤。';
@@ -949,8 +1005,8 @@ document.getElementById('copyBtn').addEventListener('click',function(){
 });
 document.getElementById('resetBtn').addEventListener('click',function(){
   if(!confirm('清除所有勾選，重新開始？'))return;
-  state={caseType:'',prop:'',pa:{},pb:{},pc:{},status:'',route:{},trig:{},ret:{},peerPerp:false,planWeak:false,fan:{},altCarer:false,tex:{},red:{},prot:{},ibsa:{},recov:{},ind5:{b:{},a:{},driver:''},step:0};
-  renderRoute();renderProp();renderTrig();wireInd5();renderCv();renderIbsa();renderProtect();renderRet();
+  state={caseType:'',prop:'',pa:{},pb:{},pc:{},status:'',route:{},trig:{},ret:{},peerPerp:false,planWeak:false,fan:{},altCarer:false,tex:{},red:{},prot:{},unlist:{on:false,why:'',who:''},ibsa:{},recov:{},ind5:{b:{},a:{},driver:''},step:0};
+  renderRoute();renderProp();renderTrig();wireInd5();renderCv();renderIbsa();renderProtect();renderRet();renderUnlist();
   ['caseTypeSeg','propSeg','statusSeg'].forEach(function(id){document.querySelectorAll('#'+id+' button').forEach(function(x){x.className='';});});
   ['propSec','propReal','propDigital','abcBox','statusSec','flagsSec'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});
   ['routeResult','trigResult','cvResult','ibsaResult','ibsaNote','trigNote'].forEach(function(id){document.getElementById(id).classList.remove('show');});
@@ -958,7 +1014,7 @@ document.getElementById('resetBtn').addEventListener('click',function(){
   document.getElementById('csaReminder').classList.remove('show');go(0);
 });
 
-renderRoute();renderProp();renderTrig();wireInd5();renderCv();renderIbsa();renderProtect();renderRet();wireCaseType();go(0);
+renderRoute();renderProp();renderTrig();wireInd5();renderCv();renderIbsa();renderProtect();renderRet();wireCaseType();wireUnlist();go(0);
 
 /* 鍵盤與報讀支援：只補標記與按鍵，點擊行為和判斷邏輯都沿用上面的程式 */
 (function(){
