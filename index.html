@@ -19,7 +19,7 @@
 <title>性剝削 24 小時引導評估</title>
 <style>
   :root{
-    --paper:#EEF1F5; --card:#FFFFFF; --ink:#19212E; --ink2:#46566B; --ink3:#7F8DA0;
+    --paper:#EEF1F5; --card:#FFFFFF; --ink:#19212E; --ink2:#46566B; --ink3:#5F6D80;
     --line:#DCE2EA; --line2:#EAEEF3;
     --trig:#C8362E; --trig-bg:#FBEDEC; --trig-line:#E6C3BF;
     --tex:#A66208; --tex-bg:#FBF3E6; --tex-line:#EBD5B0;
@@ -42,7 +42,7 @@
   .steps{display:flex;gap:5px}
   .step-dot{flex:1;cursor:pointer;text-align:center}
   .step-dot .bar{height:4px;border-radius:3px;background:rgba(255,255,255,.18);transition:.2s}
-  .step-dot .nm{font-size:10.5px;color:#8c9bb0;margin-top:6px;font-weight:600;white-space:nowrap}
+  .step-dot .nm{font-size:10.5px;color:#A9B6C8;margin-top:6px;font-weight:600;white-space:nowrap}
   .step-dot.done .bar{background:#5C6B82}
   .step-dot.active .bar{background:#fff}
   .step-dot.active .nm{color:#fff}
@@ -128,7 +128,7 @@
   .i5opt.on .i5box{background:var(--ibsa);border-color:var(--ibsa)} .i5opt.on .i5box svg{opacity:1}
   .i5txt{font-size:13px;font-weight:600;line-height:1.4}
   .i5tag{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:5px}
-  .i5tag.e1{background:var(--ok-bg);color:var(--ok)} .i5tag.e2{background:var(--route-bg);color:var(--route)} .i5tag.e3{background:#EEE;color:#777}
+  .i5tag.e1{background:var(--ok-bg);color:var(--ok)} .i5tag.e2{background:var(--route-bg);color:var(--route)} .i5tag.e3{background:#EEE;color:#595959}
   .ind5-seg{display:flex;flex-direction:column;gap:7px}
   .ind5-seg button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:10px 11px;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;text-align:left;line-height:1.4}
   .ind5-seg button .i5st{display:block;font-weight:500;font-size:11px;color:var(--ink3);margin-top:2px}
@@ -199,7 +199,7 @@
 <body>
 
 <header><div class="wrap">
-  <div class="h-title">性剝削 24 小時引導評估</div>
+  <h1 class="h-title">性剝削 24 小時引導評估</h1>
   <div class="h-sub">陪偵現場 · 第一次單獨會談時逐步判別 · 條例第 15、16 條</div>
 </div></header>
 
@@ -313,7 +313,7 @@
   </div>
   <div class="sumbox" id="sumBox"></div>
   <div class="draft-lbl">留白草稿(＿＿處由社工自行填寫案情)</div>
-  <textarea class="draft" id="draft"></textarea>
+  <textarea class="draft" id="draft" aria-label="留白草稿"></textarea>
   <div class="copybar">
     <button class="btn btn-pri" id="copyBtn">複製草稿</button>
     <button class="btn btn-sec" id="resetBtn">全部重來</button>
@@ -959,6 +959,41 @@ document.getElementById('resetBtn').addEventListener('click',function(){
 });
 
 renderRoute();renderProp();renderTrig();wireInd5();renderCv();renderIbsa();renderProtect();renderRet();wireCaseType();go(0);
+
+/* 鍵盤與報讀支援：只補標記與按鍵，點擊行為和判斷邏輯都沿用上面的程式 */
+(function(){
+  function key(n,target){
+    n.tabIndex=0;
+    n.addEventListener('keydown',function(e){
+      if(e.key!=='Enter'&&e.key!==' ')return;
+      e.preventDefault();e.stopPropagation();target.click();
+    });
+  }
+  function each(sel,fn){document.querySelectorAll(sel).forEach(fn);}
+  function set(n,a,v){if(n.getAttribute(a)!==v)n.setAttribute(a,v);}
+  function sync(){
+    each('.opt',function(o){
+      var b=o.querySelector('.box'),h=o.querySelector('.opt-h'),t=o.querySelector('.opt-title'),m=o.querySelector('.more');
+      if(!b.hasAttribute('role')){b.setAttribute('role','checkbox');b.setAttribute('aria-label',t.textContent);key(b,h);}
+      set(b,'aria-checked',o.classList.contains('sel')?'true':'false');
+      if(m){
+        if(!m.hasAttribute('role')){m.setAttribute('role','button');m.setAttribute('aria-label',m.textContent+'：'+t.textContent);key(m,m);}
+        set(m,'aria-expanded',o.classList.contains('exp')?'true':'false');
+      }
+    });
+    each('.i5opt',function(o){
+      if(!o.hasAttribute('role')){o.setAttribute('role','checkbox');key(o,o);}
+      set(o,'aria-checked',o.classList.contains('on')?'true':'false');
+    });
+    each('.seg button,.ind5-seg button',function(b){set(b,'aria-pressed',/(^| )on/.test(b.className)?'true':'false');});
+    each('.step-dot',function(d){
+      if(!d.hasAttribute('role')){d.setAttribute('role','button');key(d,d);}
+      if(d.classList.contains('active'))set(d,'aria-current','step');else d.removeAttribute('aria-current');
+    });
+  }
+  document.addEventListener('click',function(){setTimeout(sync,0);},true);
+  sync();
+})();
 </script>
 <script data-goatcounter="https://stop-dsv-tw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
