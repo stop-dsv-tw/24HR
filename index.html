@@ -22,7 +22,7 @@
     --paper:#EEF1F5; --card:#FFFFFF; --ink:#19212E; --ink2:#46566B; --ink3:#5F6D80;
     --line:#DCE2EA; --line2:#EAEEF3;
     --trig:#C8362E; --trig-bg:#FBEDEC; --trig-line:#E6C3BF;
-    --tex:#A66208; --tex-bg:#FBF3E6; --tex-line:#EBD5B0;
+    --tex:#8F5406; --tex-bg:#FBF3E6; --tex-line:#EBD5B0;
     --ibsa:#1A6E86; --ibsa-bg:#E9F3F6; --ibsa-line:#BDDCE4;
     --route:#54467E; --route-bg:#EFEBF6; --route-line:#D2C8E6;
     --ok:#2C7A4B; --ok-bg:#EDF6F0; --ok-line:#C7E3D1;
@@ -117,7 +117,7 @@
   .seg button.on{background:var(--route);border-color:var(--route);color:#fff}
   .note-box{background:var(--tex-bg);border:1px solid var(--tex-line);border-radius:9px;padding:10px 12px;font-size:12.5px;color:#7A5A10;line-height:1.5;margin-top:8px}
   .abcwrap{margin-top:10px;padding:12px;background:#F7F9FB;border:1px solid var(--line2);border-radius:10px}
-  .propnone-btn{margin-top:12px;width:100%;border:1.5px solid var(--ok-line);background:var(--ok-bg);border-radius:9px;padding:11px 10px;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ok);cursor:pointer;line-height:1.45}
+  .propnone-btn{margin-top:12px;width:100%；border:1.5px solid var(--ok-line);background:var(--ok-bg);border-radius:9px;padding:11px 10px;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ok);cursor:pointer;line-height:1.45}
   .propnone-btn:active{background:#dcefe2}
   .ind5-reframe{font-size:11.5px;color:var(--ink2);background:#F2EEF8;border:1px solid #DDD2EC;border-radius:8px;padding:9px 11px;margin:4px 0 10px;line-height:1.5}
   .ind5-sub{font-size:11.5px;font-weight:800;margin:13px 0 6px}
@@ -183,7 +183,7 @@
   .chip.on{background:var(--ok);border-color:var(--ok);color:#fff}
 
   .draft-lbl{font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:.4px;margin:8px 2px 6px}
-  .draft{width:100%;min-height:230px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink);background:#FBFCFD;resize:vertical}
+  .draft{width:100%；min-height:230px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink);background:#FBFCFD;resize:vertical}
   .copybar{display:flex;gap:8px;margin-top:8px}
   .btn{flex:1;border:none;border-radius:9px;padding:12px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer}
   .btn-pri{background:var(--ink);color:#fff} .btn-sec{background:#fff;border:1.5px solid var(--line);color:var(--ink2)}
@@ -216,9 +216,9 @@
 <section class="screen" data-screen="0">
   <div class="strip s-route"><span class="tag">STEP 1　案件性質與分流</span>
     <h2>這是什麼案、孩子現在在哪</h2>
-    <p>先判是不是性剝削(屬性)→ 孩子現在在哪(狀態)→ 程序標記。判成非屬,後面安置流程不適用。</p>
+    <p>先判是不是性剝削（屬性）→ 孩子現在在哪（狀態）→ 程序標記。判成非屬，後面安置流程不適用。</p>
   </div>
-  <div class="qrow"><div class="q">案件型態<span class="note">先分清楚實體或數位,決定屬性判別與數位補充要不要跑。</span></div>
+  <div class="qrow"><div class="q">案件型態<span class="note">先分清楚實體或數位，決定屬性判別與數位補充要不要跑。</span></div>
     <div class="seg" id="caseTypeSeg">
       <button data-v="實體">實體接觸型</button>
       <button data-v="數位">數位網路型</button>
@@ -226,8 +226,8 @@
     </div></div>
 
   <div id="propSec" style="display:none">
-    <div class="qrow"><div class="q">是否構成性剝削?<span class="note">數位/影像型先判屬性。這是閘門:非屬則後面流程不適用。</span></div>
-      <div class="note-box" id="propReal" style="display:none">實體對價、坐檯陪酒或性交/猥褻接觸 → 依條例 §2 第 1、4 款構成性剝削,無須再判影像門檻。</div>
+    <div class="qrow"><div class="q">是否構成性剝削？<span class="note">數位/影像型先判屬性。這是閘門：非屬則後面流程不適用。</span></div>
+      <div class="note-box" id="propReal" style="display:none">實體對價、坐檯陪酒或性交/猥褻接觸 → 依條例 §2 第 1、4 款構成性剝削，無須再判影像門檻。</div>
       <div id="propDigital" style="display:none">
         <div class="seg" id="propSeg">
           <button data-v="已確認">已確認屬性剝削</button>
@@ -235,15 +235,15 @@
           <button data-v="非屬">傾向非屬</button>
         </div>
         <div class="abcwrap" id="abcBox" style="display:none">
-          <div class="grp tealc">A. 內容是否達性影像/猥褻門檻?<span class="gsub">刑法§10。僅泳裝/內衣/清涼、影像模糊、未達猥褻 → 不勾。</span></div>
+          <div class="grp tealc">A. 內容是否達性影像/猥褻門檻？<span class="gsub">刑法§10。僅泳裝/內衣/清涼、影像模糊、未達猥褻 → 不勾。</span></div>
           <div id="listA"></div>
-          <div class="grp red">B. 是否具剝削/被害要素?<span class="gsub">純自拍、同儕合意、無散布脅迫對價 → 不勾。</span></div>
+          <div class="grp red">B. 是否具剝削/被害要素？<span class="gsub">純自拍、同儕合意、無散布脅迫對價 → 不勾。</span></div>
           <div id="listB"></div>
           <div id="propCsec">
-            <div class="grp amb">C. 另有實體剝削?<span class="gsub">勾此即構成性剝削,與影像門檻無關。</span></div>
+            <div class="grp amb">C. 另有實體剝削？<span class="gsub">勾此即構成性剝削，與影像門檻無關。</span></div>
             <div id="listC"></div>
           </div>
-          <button class="propnone-btn" id="propNoneBtn">以上皆不成立(純自拍、同儕合意、未達猥褻門檻)→ 傾向非屬,不列為保護個案</button>
+          <button class="propnone-btn" id="propNoneBtn">以上皆不成立（純自拍、同儕合意、未達猥褻門檻）→ 傾向非屬，不列為保護個案</button>
         </div>
       </div>
     </div>
@@ -261,14 +261,14 @@
   <div id="flagsSec" style="display:none"><div id="routeQs"></div></div>
   <div class="result info" id="routeResult"></div>
   <div class="reminder" id="csaReminder">
-    <b>提醒:本案涉性交或猥褻接觸。</b>應啟動性侵害減述評估(減少被害人重複陳述/司法整合性服務)——通知檢警安排訊前訪視。坐檯陪酒、拍攝影像、視訊表演等無接觸類不適用減述。性剝削指標仍續評。
+    <b>提醒：本案涉性交或猥褻接觸。</b>應啟動性侵害減述評估（減少被害人重複陳述/司法整合性服務）——通知檢警安排訊前訪視。坐檯陪酒、拍攝影像、視訊表演等無接觸類不適用減述。性剝削指標仍續評。
   </div>
 </section>
 
 <section class="screen" data-screen="1">
   <div class="strip s-trig"><span class="tag">STEP 2　法定觸發</span>
     <h2>24 小時必要安置指標</h2>
-    <p class="em">勾到任何一項,即開啟安置評估。單一觸發、不計分;要不要安置,接著看返家可行性與 STEP 3 危機覆判。灰區項目先按「判別」確認算不算成立,再勾。</p>
+    <p class="em">勾到任何一項，即開啟安置評估。單一觸發、不計分；要不要安置，接著看返家可行性與 STEP 3 危機覆判。灰區項目先按「判別」確認算不算成立，再勾。</p>
   </div>
   <div class="result info" id="trigNote"></div>
   <div id="trigList"></div>
@@ -276,7 +276,7 @@
   <div id="retBox" style="display:none">
     <div class="grp">返家可行性判別 · 家庭能否保護</div>
     <div class="result info" id="retNote"></div>
-    <div class="reminder" id="retBias" style="display:none">數位/影像型對價剝削雖無實體接觸,傷害不亞於實體。不安置(帶回)的理由必須是「家庭能保護」,不能是「感覺沒那麼嚴重」。</div>
+    <div class="reminder" id="retBias" style="display:none">數位/影像型對價剝削雖無實體接觸，傷害不亞於實體。不安置（帶回）的理由必須是「家庭能保護」，不能是「感覺沒那麼嚴重」。</div>
     <div id="retList"></div>
     <div class="result" id="retResult"></div>
   </div>
@@ -284,8 +284,8 @@
 
 <section class="screen" data-screen="2">
   <div class="strip s-tex"><span class="tag">STEP 3　危機覆判</span>
-    <h2>覆判:紅旗、翻盤、處遇</h2>
-    <p>24 小時指標 決定要不要安置。這層只做三件事:先攔重大人身安全、再補家長因素的漏(會翻盤)、最後畫創傷與脆弱輪廓(定處遇)。只勾「成立」的條件,不用逐項分級。</p>
+    <h2>覆判：紅旗、翻盤、處遇</h2>
+    <p>24 小時指標 決定要不要安置。這層只做三件事：先攔重大人身安全、再補家長因素的漏（會翻盤）、最後畫創傷與脆弱輪廓（定處遇）。只勾「成立」的條件，不用逐項分級。</p>
   </div>
   <div class="result info show" id="texCarry"></div>
   <div id="cvList"></div>
@@ -295,7 +295,7 @@
 <section class="screen" data-screen="3">
   <div class="strip s-ibsa"><span class="tag">STEP 4　數位補充</span>
     <h2>IBSA / 數位性剝削三軸</h2>
-    <p>純線上性影像案,前面指標常全不勾、落在不安置——多半對。但三個軸前面不會問。<span class="em">不觸發安置,是安全前提與後追依據。</span>數位案才需要跑。</p>
+    <p>純線上性影像案，前面指標常全不勾、落在不安置——多半對。但三個軸前面不會問。<span class="em">不觸發安置，是安全前提與後追依據。</span>數位案才需要跑。</p>
   </div>
   <div class="result info" id="ibsaNote"></div>
   <div id="ibsaList"></div>
@@ -305,22 +305,22 @@
 <section class="screen" data-screen="4">
   <div class="strip s-sum"><span class="tag">STEP 5　小結</span>
     <h2>評估小結與草稿</h2>
-    <p>上半是即時判斷結果(畫面用),下半是留白草稿(可複製貼進紀錄)。畫面上的提醒不會帶進草稿。全程本機運算，工具內輸入的內容不會上傳，僅匿名統計瀏覽次數。</p>
+    <p>上半是即時判斷結果（畫面用），下半是留白草稿（可複製貼進紀錄）。畫面上的提醒不會帶進草稿。全程本機運算，工具內輸入的內容不會上傳，僅匿名統計瀏覽次數。</p>
   </div>
   <div class="recov" id="protectBox">
-    <div class="rl">列為保護個案要件(數位手冊 · 任一成立即建議列為;達安置者必列)</div>
+    <div class="rl">列為保護個案要件（數位手冊 · 任一成立即建議列為；達安置者必列）</div>
     <div id="protectList"></div>
   </div>
   <div class="sumbox" id="sumBox"></div>
-  <div class="draft-lbl">留白草稿(＿＿處由社工自行填寫案情)</div>
+  <div class="draft-lbl">留白草稿（＿＿處由社工自行填寫案情）</div>
   <textarea class="draft" id="draft" aria-label="留白草稿"></textarea>
   <div class="copybar">
     <button class="btn btn-pri" id="copyBtn">複製草稿</button>
     <button class="btn btn-sec" id="resetBtn">全部重來</button>
   </div>
   <div class="foot">
-    資料來源:衛福部/台灣展翅《兒少性剝削防制新法工作手冊》24 小時指標、附錄四(廖美蓮);《數位網路兒少性剝削工作手冊》。STEP 3 翻盤檢核為附錄四家長因素之操作化,STEP 4 三軸為製作者自訂補充,均非法定核對表項目。<br>
-    本工具為現場判別輔助,不取代專業評估、督導確認與正式核對表填寫。v3 · 測試中。<br>
+    資料來源：衛福部/台灣展翅《兒少性剝削防制新法工作手冊》24 小時指標、附錄四（廖美蓮）；《數位網路兒少性剝削工作手冊》。STEP 3 翻盤檢核為附錄四家長因素之操作化，STEP 4 三軸為製作者自訂補充，均非法定核對表項目。<br>
+    本工具為現場判別輔助，不取代專業評估、督導確認與正式核對表填寫。v3 · 測試中。<br>
     © 2026 張博鈞 · CC BY-NC 4.0 ｜ 本工具為個人製作，不代表任何機關立場。
   </div>
 </section>
@@ -337,49 +337,49 @@
 var CHK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
 
 var ROUTE=[
-  {id:"q1",q:"被害人未滿 12 歲(實歲),或有心智障礙等難以自我保護情形?",note:"此時雖依性剝削條例,須評估競合兒少權法、以最佳利益為最高保護原則。"},
-  {id:"q2",q:"本案有對被害人的性交或猥褻接觸行為?",note:"指性交易之性交/猥褻等實際接觸;不含坐檯陪酒、拍攝影像、視訊表演。有接觸才走性侵害減述。"}
+  {id:"q1",q:"被害人未滿 12 歲（實歲），或有心智障礙等難以自我保護情形？",note:"此時雖依性剝削條例，須評估競合兒少權法、以最佳利益為最高保護原則。"},
+  {id:"q2",q:"本案有對被害人的性交或猥褻接觸行為？",note:"指性交易之性交/猥褻等實際接觸；不含坐檯陪酒、拍攝影像、視訊表演。有接觸才走性侵害減述。"}
 ];
 
 var PROP_A=[
-  {c:"A1",t:"露出性器或隱私部位(生殖器、胸部、臀部、會陰)"},
-  {c:"A2",t:"性交、自慰、口交,或以身體/器物接觸隱私部位"},
-  {c:"A3",t:"性化姿勢,客觀上足以引起性慾或羞恥"}
+  {c:"A1",t:"露出性器或隱私部位（生殖器、胸部、臀部、會陰）"},
+  {c:"A2",t:"性交、自慰、口交，或以身體/器物接觸隱私部位"},
+  {c:"A3",t:"性化姿勢，客觀上足以引起性慾或羞恥"}
 ];
 var PROP_B=[
-  {c:"B1",t:"有對價或利益交換(金錢、點數、財物、好處)"},
-  {c:"B2",t:"遭誘騙、情感操控、脅迫或性勒索(取得或散布)"},
-  {c:"B3",t:"成年人涉入,或明顯權力不對等"},
+  {c:"B1",t:"有對價或利益交換（金錢、點數、財物、好處）"},
+  {c:"B2",t:"遭誘騙、情感操控、脅迫或性勒索（取得或散布）"},
+  {c:"B3",t:"成年人涉入，或明顯權力不對等"},
   {c:"B4",t:"被利用供人觀覽、散布、製作流通"}
 ];
-var PROP_C=[{c:"C1",t:"另有實體對價、坐檯陪酒,或性交/猥褻接觸(§2 第 1、4 款)"}];
+var PROP_C=[{c:"C1",t:"另有實體對價、坐檯陪酒，或性交/猥褻接觸（§2 第 1、4 款）"}];
 
 var TRIG=[
- {grp:"（一)兒童少年風險因素",items:[
-  {c:"1a",t:"未滿 12 歲(實歲)",pill:"now",tip:"核對年齡/身分,曾有冒用或誤植。未滿 12 歲若家長不出面,不必考慮其他因素直接安置。純性影像案:1a 一定勾,但這是脆弱性訊號不是安置命令——若家庭具保護功能、加害人已無法接觸,正解是阻斷加害人接觸+在家支持,經返家可行性帶回,而非離家安置。"},
-  {c:"1b",t:"滿 12 歲,但家長/主要照顧者未出面處理",pill:"gray",
-    j:["除外:家長在國外/外縣市/工作等不可抗力,且有其他成年親屬到場 → 可不安置。","『到場』≠『會保護』;到場卻否認、到場卻無作為,不算解除。"]},
-  {c:"2a",t:"中輟(中離)",note:"未請假/不明原因未到校達 3 日以上,或轉學未報到。"},
-  {c:"2b",t:"就學不穩定",pill:"gray",j:["缺課率超過 1/4,或每週固定 1–2 天缺課。","『有無穩定工作』不納入評估;單一偶發+穩定打工不宜只因此安置。"]},
-  {c:"3a",t:"現場疑似有吸毒(戒斷)反應",note:"打呵欠、流淚流鼻水、盜汗、失眠、厭食、嘔吐、發冷、肌肉疼痛;符合 3–5 項以上再直接問。"},
+ {grp:"（一）兒童少年風險因素",items:[
+  {c:"1a",t:"未滿 12 歲（實歲）",pill:"now",tip:"核對年齡/身分，曾有冒用或誤植。未滿 12 歲若家長不出面，不必考慮其他因素直接安置。純性影像案：1a 一定勾，但這是脆弱性訊號不是安置命令——若家庭具保護功能、加害人已無法接觸，正解是阻斷加害人接觸+在家支持，經返家可行性帶回，而非離家安置。"},
+  {c:"1b",t:"滿 12 歲，但家長/主要照顧者未出面處理",pill:"gray",
+    j:["除外：家長在國外/外縣市/工作等不可抗力，且有其他成年親屬到場 → 可不安置。","『到場』≠『會保護』；到場卻否認、到場卻無作為，不算解除。"]},
+  {c:"2a",t:"中輟（中離）",note:"未請假/不明原因未到校達 3 日以上，或轉學未報到。"},
+  {c:"2b",t:"就學不穩定",pill:"gray",j:["缺課率超過 1/4，或每週固定 1–2 天缺課。","『有無穩定工作』不納入評估；單一偶發+穩定打工不宜只因此安置。"]},
+  {c:"3a",t:"現場疑似有吸毒（戒斷）反應",note:"打呵欠、流淚流鼻水、盜汗、失眠、厭食、嘔吐、發冷、肌肉疼痛；符合 3–5 項以上再直接問。"},
   {c:"3b",t:"已確定使用毒品",note:"協調警方確認驗尿意願、請示檢察官。受毒品控制涉性產業宜立即安置。"},
-  {c:"4",t:"主觀對返家感到不安或害怕(含社工觀察)",pill:"gray",
-    j:["看肢體訊號:焦躁、摳手指、發抖、口語與反應不一致、不恰當傻笑。","主觀『不怕』不等於安全——兒少未必意識到危機。"]},
+  {c:"4",t:"主觀對返家感到不安或害怕（含社工觀察）",pill:"gray",
+    j:["看肢體訊號：焦躁、摳手指、發抖、口語與反應不一致、不恰當傻笑。","主觀『不怕』不等於安全——兒少未必意識到危機。"]},
   {c:"5",t:"對剝削者或色情行業高度認同",pill:"gray",ind5:true},
-  {c:"6a",t:"前有因遭受性剝削被救援之經驗",note:"先查系統前案;查不到再問是否遇過臨檢、被社會局安置過。",j:["多次被救援仍返回,亦為認同度/陷落深度的行為表現,評估指標5 時併同參酌。"]},
-  {c:"6b",t:"曾多次遭受性剝削,但從未被救援",note:"反覆確認有無未通報、未開案之兒保案件與未揭露家暴。"}
+  {c:"6a",t:"前有因遭受性剝削被救援之經驗",note:"先查系統前案；查不到再問是否遇過臨檢、被社會局安置過。",j:["多次被救援仍返回，亦為認同度/陷落深度的行為表現，評估指標5 時併同參酌。"]},
+  {c:"6b",t:"曾多次遭受性剝削，但從未被救援",note:"反覆確認有無未通報、未開案之兒保案件與未揭露家暴。"}
  ]},
- {grp:"（二)家長 / 主要照顧者風險因素",items:[
-  {c:"7a",t:"家長為性剝削媒介,事後收取金錢",note:"媒介含介紹、利用、引薦。"},
-  {c:"7b",t:"家長知悉並且同意兒少的行為",pill:"now",j:["7a/7b 任一成立,應立刻啟動緊急安置。"]},
-  {c:"8a",t:"家長主觀感受無法管教兒少",pill:"gray",j:["參酌家長表述權,問他對『沒有能力』的主觀感受。","刻意不定義『沒能力』,避免標籤身障/單親/隔代。"]},
-  {c:"8b",t:"家長知悉遭受性剝削但無法有效制止",pill:"gray",j:["可能沒意識到、缺乏知識,或價值觀問題。知情卻無法阻止已抵觸兒少權法。"]},
-  {c:"8c",t:"對返家人身安全有疑慮,但提不出安全對策",pill:"gray",j:["綜合家長是否出面、聯絡、態度一起看。仍決定返家須介入家庭處遇。"]}
+ {grp:"（二）家長 / 主要照顧者風險因素",items:[
+  {c:"7a",t:"家長為性剝削媒介，事後收取金錢",note:"媒介含介紹、利用、引薦。"},
+  {c:"7b",t:"家長知悉並且同意兒少的行為",pill:"now",j:["7a/7b 任一成立，應立刻啟動緊急安置。"]},
+  {c:"8a",t:"家長主觀感受無法管教兒少",pill:"gray",j:["參酌家長表述權，問他對『沒有能力』的主觀感受。","刻意不定義『沒能力』，避免標籤身障/單親/隔代。"]},
+  {c:"8b",t:"家長知悉遭受性剝削但無法有效制止",pill:"gray",j:["可能沒意識到、缺乏知識，或價值觀問題。知情卻無法阻止已抵觸兒少權法。"]},
+  {c:"8c",t:"對返家人身安全有疑慮，但提不出安全對策",pill:"gray",j:["綜合家長是否出面、聯絡、態度一起看。仍決定返家須介入家庭處遇。"]}
  ]},
- {grp:"（三)不利環境因素 / （四)其他",items:[
-  {c:"9a",t:"無家可歸 / 居無定所 / 離家需自籌生活費",pill:"gray",j:["暫時外宿 ≠ 居無定所;查住處是否暫時、是否付租、生活費怎麼來。"]},
-  {c:"9b",t:"同住者涉入色情產業",note:"同住家人手足、男女友、室友涉色情;或父母從事八大行業間接影響。"},
-  {c:"10",t:"社工自填(現場特殊判斷)",note:"前 9 項不勾但你判斷需安置,理由寫這裡並同步寫進敘事欄。"}
+ {grp:"（三）不利環境因素 / （四）其他",items:[
+  {c:"9a",t:"無家可歸 / 居無定所 / 離家需自籌生活費",pill:"gray",j:["暫時外宿 ≠ 居無定所；查住處是否暫時、是否付租、生活費怎麼來。"]},
+  {c:"9b",t:"同住者涉入色情產業",note:"同住家人手足、男女友、室友涉色情；或父母從事八大行業間接影響。"},
+  {c:"10",t:"社工自填（現場特殊判斷）",note:"前 9 項不勾但你判斷需安置，理由寫這裡並同步寫進敘事欄。"}
  ]}
 ];
 
@@ -388,71 +388,71 @@ var FANPAN_HI=[
   {c:"P2",t:"家長/主要照顧者有藥癮或酒癮"},
   {c:"P3",t:"家長/主要照顧者無法提供兒少基本經濟需求"},
   {c:"P4",t:"家長/主要照顧者無法說明兒少就學、就業、交友或行蹤"},
-  {c:"P5",t:"家長過去有家暴記錄,且案件持續中(非已結案)"},
-  {c:"P6",t:"親子關係嚴重衝突或破裂;或家長現場反應強烈、苛刻責罵"}
+  {c:"P5",t:"家長過去有家暴記錄，且案件持續中（非已結案）"},
+  {c:"P6",t:"親子關係嚴重衝突或破裂；或家長現場反應強烈、苛刻責罵"}
 ];
 var FANPAN_MID=[
   {c:"M1",face:"威脅",t:"無法保護/防止兒少遠離性販賣"},
-  {c:"M2",face:"威脅",t:"過去有家暴記錄,已處理結案"},
+  {c:"M2",face:"威脅",t:"過去有家暴記錄，已處理結案"},
   {c:"M3",face:"知情配合",t:"疑似知情兒少涉入對價剝削"},
   {c:"M4",face:"知情配合",t:"有可能影響兒少照顧安全之前科"},
   {c:"M5",face:"知情配合",t:"對兒少就學/就業/交友/行蹤認知有落差"},
   {c:"M7",face:"關係",t:"家庭關係疏離衝突"},
-  {c:"M8",face:"關係",t:"無法到場,且未視兒少處境為最優先"}
+  {c:"M8",face:"關係",t:"無法到場，且未視兒少處境為最優先"}
 ];
 var TEXTURE=[
   {c:"T1",t:"案主另有性侵害受害經驗",
-    remind:"<b>提醒:</b>併辦性侵害減述評估、評估競合兒少權法、後追留意創傷延遲揭露",
+    remind:"<b>提醒：</b>併辦性侵害減述評估、評估競合兒少權法、後追留意創傷延遲揭露",
     open:"案主另有性侵害受害經驗，",at:"safety"},
-  {c:"T2",t:"其他受虐史(目睹家暴/遭家暴或霸凌)",
-    remind:"<b>提醒:</b>處遇納入創傷知情觀點",
-    open:"案主過往受虐經驗:",at:"safety"},
-  {c:"T3",t:"剝削已慢性化(持續/不止一次/曾擔任媒介)",
-    remind:"<b>提醒:</b>再涉入風險較高,提高後追密度",
+  {c:"T2",t:"其他受虐史（目睹家暴/遭家暴或霸凌）",
+    remind:"<b>提醒：</b>處遇納入創傷知情觀點",
+    open:"案主過往受虐經驗：",at:"safety"},
+  {c:"T3",t:"剝削已慢性化（持續/不止一次/曾擔任媒介）",
+    remind:"<b>提醒：</b>再涉入風險較高，提高後追密度",
     open:"本案非單一偶發，",at:"safety"},
-  {c:"T4",t:"家庭脆弱因素(小爸媽/父母衝突/精神或重大醫療)",
-    remind:"<b>提醒:</b>評估親職功能影響,轉介脆弱家庭或家庭處遇方案",
-    open:"案家脆弱因素:",at:"parent"}
+  {c:"T4",t:"家庭脆弱因素（小爸媽/父母衝突/精神或重大醫療）",
+    remind:"<b>提醒：</b>評估親職功能影響，轉介脆弱家庭或家庭處遇方案",
+    open:"案家脆弱因素：",at:"parent"}
 ];
 var REDFLAG=[
   {c:"R1",t:"遭綁架或強迫監禁",kind:"flip"},
   {c:"R2",t:"兒少與加害人同住",kind:"flag"},
-  {c:"R3",t:"嚴重自傷或創傷反應需醫療;或懷孕中且無穩定照顧者",kind:"flag"}
+  {c:"R3",t:"嚴重自傷或創傷反應需醫療；或懷孕中且無穩定照顧者",kind:"flag"}
 ];
 
 var PROTECT=[
-  {c:"O1",t:"有成年人涉入",mini:"<b>試行中|成年身分的證據強度</b><br>・已證實(身分資料、警方查證、本人承認並有佐證):勾選。<br>・合理研判(2 項以上獨立資料指向成年,如照片或視訊、職業、駕車、共同友人指認):勾選,寫明依據。<br>・僅單方說法(只有兒少陳述或對方自稱,無佐證):由社工判斷勾不勾,寫明依據,續查年齡,不因此結案。<br>對方規避年齡查證,列為危險訊號。其他要件有 1 項成立,照樣列為保護個案。<br>證據等級:③ 製作者推論,無實證研究或官方規定支持。"},
+  {c:"O1",t:"有成年人涉入",mini:"<b>試行中|成年身分的證據強度</b><br>・已證實（身分資料、警方查證、本人承認並有佐證）：勾選。<br>・合理研判（2 項以上獨立資料指向成年，如照片或視訊、職業、駕車、共同友人指認）：勾選，寫明依據。<br>・僅單方說法（只有兒少陳述或對方自稱，無佐證）：由社工判斷勾不勾，寫明依據，續查年齡，不因此結案。<br>對方規避年齡查證，列為危險訊號。其他要件有 1 項成立，照樣列為保護個案。<br>證據等級：③ 製作者推論，無實證研究或官方規定支持。"},
   {c:"O2",t:"遭到誘拐、脅迫或勒索"},
-  {c:"O3",t:"兒少無法行使同意能力(如心智障礙)"},
-  {c:"O4",t:"影像內容不符兒少身心發展階段,或涉及暴力(如 9 歲兒童自慰)"},
+  {c:"O3",t:"兒少無法行使同意能力（如心智障礙）"},
+  {c:"O4",t:"影像內容不符兒少身心發展階段，或涉及暴力（如 9 歲兒童自慰）"},
   {c:"O5",t:"非第一次發生"},
-  {c:"O6",t:"有立即性傷害風險(如散布導致自傷/自殺傾向)"}
+  {c:"O6",t:"有立即性傷害風險（如散布導致自傷/自殺傾向）"}
 ];
 
 var RETURN=[
-  {c:"H1",t:"家長/主要照顧者出面,且有保護意願與能力"},
-  {c:"H2",t:"家長已提出具體安全計畫(如管制手機、約定門禁)"},
-  {c:"H3",t:"加害人已無法接觸兒少(數位案:已封鎖、調整隱私、身分未外洩;同儕/同校案:已由校方分班、校安、禁止接觸約定阻斷)"},
+  {c:"H1",t:"家長/主要照顧者出面，且有保護意願與能力"},
+  {c:"H2",t:"家長已提出具體安全計畫（如管制手機、約定門禁）"},
+  {c:"H3",t:"加害人已無法接觸兒少（數位案：已封鎖、調整隱私、身分未外洩；同儕/同校案：已由校方分班、校安、禁止接觸約定阻斷）"},
   {c:"H4",t:"兒少對返家無顯著不安"}
 ];
 var FAM_INCAP=['1b','7a','7b','8a','8b','8c'];
 
 var IBSA=[
- {grp:"軸一　接觸性 — 加害人還能不能碰到孩子?",items:[
-  {c:"C1a",t:"加害人掌握真實身分(真名/住址/校名/作息)"},
+ {grp:"軸一　接觸性 — 加害人還能不能碰到孩子？",items:[
+  {c:"C1a",t:"加害人掌握真實身分（真名/住址/校名/作息）"},
   {c:"C1b",t:"加害人是同儕/熟人/可實體接觸"},
   {c:"C1c",t:"尚未封鎖帳號或調整社群隱私"},
   {c:"C1d",t:"加害人仍持續傳訊、要求或威脅"}
  ]},
- {grp:"軸二　擴散性 — 影像跑出去了沒?還會不會跑?",items:[
-  {c:"C2a",t:"影像已散布/上架,或有多名收受者"},
-  {c:"C2b",t:"遭威脅散布(性勒索)"},
-  {c:"C2c",t:"尚未截圖蒐證即封鎖,或未送性影像處理中心/性影像比對移除計畫下架"}
+ {grp:"軸二　擴散性 — 影像跑出去了沒？還會不會跑？",items:[
+  {c:"C2a",t:"影像已散布/上架，或有多名收受者"},
+  {c:"C2b",t:"遭威脅散布（性勒索）"},
+  {c:"C2c",t:"尚未截圖蒐證即封鎖，或未送性影像處理中心/性影像比對移除計畫下架"}
  ]},
  {grp:"軸三　衝擊性 — 當下平穩 ≠ 沒有創傷",items:[
-  {c:"C3a",t:"孩子對加害人表現出喜歡、依戀或維護(看起來「沒事」)",mini:"依賴替代型:剝削填補依附空缺時,孩子可能對加害人呈現喜歡、依戀或維護,這是依賴動力,不是同意、也不是沒受傷。但這是「不要因為孩子看起來沒事就鬆手」的訊號,不是「孩子說的不算」的理由——仍要聽他怎麼說(表意權),把依賴動力當成要探究的假設、不是定論。需先建立行為基線,必要時提督導討論。本項不觸發安置,僅供處遇與後追參考。"},
+  {c:"C3a",t:"孩子對加害人表現出喜歡、依戀或維護（看起來「沒事」）",mini:"依賴替代型：剝削填補依附空缺時，孩子可能對加害人呈現喜歡、依戀或維護，這是依賴動力，不是同意、也不是沒受傷。但這是「不要因為孩子看起來沒事就鬆手」的訊號，不是「孩子說的不算」的理由——仍要聽他怎麼說（表意權），把依賴動力當成要探究的假設、不是定論。需先建立行為基線，必要時提督導討論。本項不觸發安置，僅供處遇與後追參考。"},
   {c:"C3b",t:"因身心發展限制而無受害感、無法理解傷害"},
-  {c:"C3c",t:"會談中出現議題觸發型情緒壓抑(需先建立行為基線)"}
+  {c:"C3c",t:"會談中出現議題觸發型情緒壓抑（需先建立行為基線）"}
  ]}
 ];
 
@@ -506,7 +506,7 @@ function evalRoute(){
   var r=state.route,res=document.getElementById('routeResult'),rem=document.getElementById('csaReminder');
   if(pr==='非屬'){
     res.className='result fire show';
-    res.innerHTML='<b>傾向非屬性剝削。</b><div class="sub">未達猥褻/性影像門檻(清涼照、模糊影像、未實際拍攝猥褻),難認達猥褻程度之性影像。確認後依非性剝削處理(轉介、網安/自我保護輔導),後續 24 小時安置流程不適用。</div>';
+    res.innerHTML='<b>傾向非屬性剝削。</b><div class="sub">未達猥褻/性影像門檻（清涼照、模糊影像、未實際拍攝猥褻），難認達猥褻程度之性影像。確認後依非性剝削處理（轉介、網安/自我保護輔導），後續 24 小時安置流程不適用。</div>';
     rem.classList.remove('show');return;
   }
   if(!ok){res.classList.remove('show');rem.classList.remove('show');return;}
@@ -514,16 +514,16 @@ function evalRoute(){
   var contact=(r.q2==='yes'),vuln=(r.q1==='yes');
   var tlabel={'實體':'實體接觸型','數位':'數位網路型','兼具':'實體+數位'}[ct];
   var parts=[];
-  parts.push('屬性:'+(pr==='待確認'?'待確認(影像達門檻但未見剝削要素,疑自拍/合意,須再釐清)':'屬性剝削'));
+  parts.push('屬性：'+(pr==='待確認'?'待確認（影像達門檻但未見剝削要素，疑自拍/合意，須再釐清）':'屬性剝削'));
   if(state.status){
-    parts.push('狀態:'+{'在家':'在家/社區','已安置':'已在安置中','感化':'感化教育/矯正中'}[state.status]);
-    if(state.status==='已安置')parts.push('已安置 → 不重複啟動緊急安置,改評現安置是否足以因應本案,返家可行性不適用');
-    else if(state.status==='感化')parts.push('矯正中 → 緊急安置不適用,重點放感化期間及出所後處遇銜接');
+    parts.push('狀態：'+{'在家':'在家/社區','已安置':'已在安置中','感化':'感化教育/矯正中'}[state.status]);
+    if(state.status==='已安置')parts.push('已安置 → 不重複啟動緊急安置，改評現安置是否足以因應本案，返家可行性不適用');
+    else if(state.status==='感化')parts.push('矯正中 → 緊急安置不適用，重點放感化期間及出所後處遇銜接');
   }
   parts.push(contact?'涉性交/猥褻接觸 → 走性侵害減述':'無性交/猥褻接觸 → 不走減述');
   if(vuln)parts.push('未滿12/心障 → 競合兒少權法最佳利益');
   res.className='result info show';
-  res.innerHTML='<b>型態:'+tlabel+'。</b><div class="sub">'+parts.join(';')+'。續進法定觸發。</div>';
+  res.innerHTML='<b>型態：'+tlabel+'。</b><div class="sub">'+parts.join('；')+'。續進法定觸發。</div>';
   if(contact)rem.classList.add('show');else rem.classList.remove('show');
 }
 function renderProp(){
@@ -569,7 +569,7 @@ function renderTrig(){
         if(it.ind5&&willSel&&!state.ind5.driver){
           n.classList.add('exp');
           var nd=document.getElementById('ind5-need');
-          if(nd){nd.textContent='↑ 勾選「高度認同」前,請先完成判別:至少做出關鍵區辨、選一個主要驅動。';nd.style.display='block';}
+          if(nd){nd.textContent='↑ 勾選「高度認同」前，請先完成判別：至少做出關鍵區辨、選一個主要驅動。';nd.style.display='block';}
           return;
         }
         n.classList.toggle('sel');state.trig[it.c]=n.classList.contains('sel');evalTrig();
@@ -587,36 +587,36 @@ function guideHtml(it){var h='';
   return h;}
 var IND5_BHV=[
   {c:"b2",t:"主動招募或介紹其他兒少",e:"1"},
-  {c:"b3",t:"強烈抗拒離開該環境,或抗拒處遇",e:"1"}
+  {c:"b3",t:"強烈抗拒離開該環境，或抗拒處遇",e:"1"}
 ];
 var IND5_ATT=[
-  {c:"a1",t:"維護、合理化加害人,替他保密、不願指認",e:"1"},
+  {c:"a1",t:"維護、合理化加害人，替他保密、不願指認",e:"1"},
   {c:"a2",t:"想念、主動聯繫、想回到他身邊",e:"1"},
-  {c:"a3",t:"把性交易/拍片/坐檯講成「正常」「我自願的」,以圈內身分為傲",e:"3"},
-  {c:"a4",t:"敵意指向救援者/系統,而非加害人",e:"2"}
+  {c:"a3",t:"把性交易/拍片/坐檯講成「正常」「我自願的」，以圈內身分為傲",e:"3"},
+  {c:"a4",t:"敵意指向救援者/系統，而非加害人",e:"2"}
 ];
 var IND5_CARE={
-  '恐懼':'安全與保護優先——評估威脅來源、阻斷接觸;勿要求其指認加害人。',
-  '依附':'補依附、處理情感/歸屬空缺,辨識並以正向關係替代被填補的需求。',
-  '發展':'發展性介入、性教育與界線教育,避免病理化。',
-  '內化':'價值重建,並支持脫離與長期處遇。'
+  '恐懼':'安全與保護優先——評估威脅來源、阻斷接觸；勿要求其指認加害人。',
+  '依附':'補依附、處理情感/歸屬空缺，辨識並以正向關係替代被填補的需求。',
+  '發展':'發展性介入、性教育與界線教育，避免病理化。',
+  '內化':'價值重建，並支持脫離與長期處遇。'
 };
 function ind5tag(e){return '<span class="i5tag e'+e+'">'+(e==='1'?'①':e==='2'?'②':'③')+'</span>';}
 function ind5Scaffold(){
-  return '<div class="lbl j">判別:被什麼綁住、陷多深</div>'+
-  '<div class="ind5-reframe">不問「他認同嗎」,改問被什麼綁住、陷多深。看似認同加害人者,多為創傷脅迫連結、恐懼或依賴,而非真認同——把順從誤讀為同意,是本領域記錄最完整的失誤。</div>'+
-  '<div class="ind5-sub bhv">一、行為深度(最不靠主觀、最可佐證)</div><div id="ind5-listB"></div>'+
-  '<div class="ind5-sub att">二、連結/態度訊號(會出現,但須小心判別)</div><div id="ind5-listA"></div>'+
-  '<div class="ind5-sub drv">三、關鍵區辨:這些訊號被什麼驅動?(必選)</div>'+
+  return '<div class="lbl j">判別：被什麼綁住、陷多深</div>'+
+  '<div class="ind5-reframe">不問「他認同嗎」，改問被什麼綁住、陷多深。看似認同加害人者，多為創傷脅迫連結、恐懼或依賴，而非真認同——把順從誤讀為同意，是本領域記錄最完整的失誤。</div>'+
+  '<div class="ind5-sub bhv">一、行為深度（最不靠主觀、最可佐證）</div><div id="ind5-listB"></div>'+
+  '<div class="ind5-sub att">二、連結/態度訊號（會出現，但須小心判別）</div><div id="ind5-listA"></div>'+
+  '<div class="ind5-sub drv">三、關鍵區辨：這些訊號被什麼驅動？（必選）</div>'+
   '<div class="ind5-seg" id="ind5-drvSeg">'+
-    '<button data-v="恐懼">像恐懼/受威脅下的順從<span class="i5st">怕,不是認同　·　①</span></button>'+
+    '<button data-v="恐懼">像恐懼/受威脅下的順從<span class="i5st">怕，不是認同　·　①</span></button>'+
     '<button data-v="依附">像依附那個人、情感空缺被填補<span class="i5st">依賴替代　·　②＋①</span></button>'+
-    '<button data-v="發展">像發展階段探索,或一時防衛性否認<span class="i5st">③／②</span></button>'+
-    '<button data-v="內化">排除上述後,仍是穩定的價值/身分內化<span class="i5st">③</span></button>'+
+    '<button data-v="發展">像發展階段探索，或一時防衛性否認<span class="i5st">③／②</span></button>'+
+    '<button data-v="內化">排除上述後，仍是穩定的價值/身分內化<span class="i5st">③</span></button>'+
   '</div>'+
-  '<div class="ind5-need" id="ind5-need" style="display:none">↑ 請先選一個主要驅動,才給判定。</div>'+
+  '<div class="ind5-need" id="ind5-need" style="display:none">↑ 請先選一個主要驅動，才給判定。</div>'+
   '<div class="ind5-result" id="ind5-result" style="display:none"></div>'+
-  '<div class="ind5-refs">① 實證　② 實務觀察　③ 製作者推論。<b>閾值為製作者自訂、非官方量表。</b><br>參考:Sanchez, Speck &amp; Patrician (2019), J Pediatr Nurs; Reid (2016), Sex Abuse 28(6); IICSA (2022) Final Report; Casey (2025) National Audit on Group-based CSE; NSPCC Learning, Protecting children from sexual exploitation.</div>';
+  '<div class="ind5-refs">① 實證　② 實務觀察　③ 製作者推論。<b>閾值為製作者自訂、非官方量表。</b><br>參考：Sanchez, Speck &amp; Patrician (2019), J Pediatr Nurs; Reid (2016), Sex Abuse 28(6); IICSA (2022) Final Report; Casey (2025) National Audit on Group-based CSE; NSPCC Learning, Protecting children from sexual exploitation.</div>';
 }
 function wireInd5(){
   var lb=document.getElementById('ind5-listB'),la=document.getElementById('ind5-listA');
@@ -645,20 +645,20 @@ function judgeInd5(){
   if(!touched&&!drv){res.style.display='none';return;}
   var cls,lv,mk,why;
   if(bd){
-    cls='hi';lv='返剝削風險高';mk='建議勾指標5(高度)';
-    why='行為深度成立('+[s.b.b2?'招募同儕':'',s.b.b3?'強抗拒離開':''].filter(Boolean).join('、')+')→ 返回/再被害風險高,支持安置與長期脫離。';
+    cls='hi';lv='返剝削風險高';mk='建議勾指標5（高度）';
+    why='行為深度成立（'+[s.b.b2?'招募同儕':'',s.b.b3?'強抗拒離開':''].filter(Boolean).join('、')+'）→ 返回/再被害風險高，支持安置與長期脫離。';
   }else if(att){
-    if(drv==='內化'){cls='mid';lv='認同度:中';mk='不逕勾為高,提督導確認';why='有態度訊號且驅動指向價值內化,惟無行為深度——尚不足以逕判高度,提督導共同確認。';}
-    else{cls='low';lv='認同度:低';mk='不宜勾為高度認同';why='態度訊號主要由「'+drv+'」驅動 → 屬創傷脅迫連結/發展現象,非價值認同。記低,但把該動力帶進處遇。';}
-  }else{cls='low';lv='認同度:低';mk='不勾指標5';why='未見行為深度與態度訊號。';}
+    if(drv==='內化'){cls='mid';lv='認同度：中';mk='不逕勾為高，提督導確認';why='有態度訊號且驅動指向價值內化，惟無行為深度——尚不足以逕判高度，提督導共同確認。';}
+    else{cls='low';lv='認同度：低';mk='不宜勾為高度認同';why='態度訊號主要由「'+drv+'」驅動 → 屬創傷脅迫連結/發展現象，非價值認同。記低，但把該動力帶進處遇。';}
+  }else{cls='low';lv='認同度：低';mk='不勾指標5';why='未見行為深度與態度訊號。';}
   res.className='ind5-result '+cls;res.style.display='block';
-  res.innerHTML='<div class="i5-lv">'+lv+'</div><div class="i5-mk">'+mk+'</div><div class="i5-line">'+why+'</div>'+(drv?'<div class="i5-line"><b>主要驅動:'+drv+'</b> → '+IND5_CARE[drv]+'</div>':'');
+  res.innerHTML='<div class="i5-lv">'+lv+'</div><div class="i5-mk">'+mk+'</div><div class="i5-line">'+why+'</div>'+(drv?'<div class="i5-line"><b>主要驅動：'+drv+'</b> → '+IND5_CARE[drv]+'</div>':'');
 }
 function evalTrig(){
   var keys=Object.keys(state.trig).filter(function(k){return state.trig[k];});
   var res=document.getElementById('trigResult');
   if(keys.length){res.className='result warn show';
-    res.innerHTML='<b>已觸發安置評估('+keys.length+' 項:'+keys.join('、')+')。</b><div class="sub">觸發不等於必須安置——接著判家庭能否保護,決定「安置」或「列為保護個案後帶回」。</div>';}
+    res.innerHTML='<b>已觸發安置評估（'+keys.length+' 項：'+keys.join('、')+'）。</b><div class="sub">觸發不等於必須安置——接著判家庭能否保護，決定「安置」或「列為保護個案後帶回」。</div>';}
   else res.classList.remove('show');
   updateRet();
 }
@@ -669,13 +669,13 @@ function renderRet(){
   var list=document.getElementById('retList');if(!list)return;list.innerHTML='';
   RETURN.forEach(function(it){list.appendChild(optRow(it,'c-ret','ret'));});
   var pp=el('<div class="opt c-ibsa" id="peerPerpOpt"><div class="opt-h"><div class="box">'+CHK+'</div>'+
-    '<div class="opt-txt"><div class="opt-title">加害人為同儕/同校(接觸由校方管理,非以安置處理)<span class="pill info">校安管理</span></div>'+
-    '<div style="font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5">勾選後,「加害人無法接觸」改由校方分班、校安、禁接觸約定處理,不因校內切不斷而推安置;家若安全則帶回,並須啟動校安接觸管理(校外/線上接觸一併納管)。</div></div></div></div>');
+    '<div class="opt-txt"><div class="opt-title">加害人為同儕/同校（接觸由校方管理，非以安置處理）<span class="pill info">校安管理</span></div>'+
+    '<div style="font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5">勾選後，「加害人無法接觸」改由校方分班、校安、禁接觸約定處理，不因校內切不斷而推安置；家若安全則帶回，並須啟動校安接觸管理（校外/線上接觸一併納管）。</div></div></div></div>');
   pp.querySelector('.opt-h').addEventListener('click',function(){pp.classList.toggle('sel');state.peerPerp=pp.classList.contains('sel');updateRet();});
   list.appendChild(pp);
   var pw=el('<div class="opt c-flag" id="planWeakOpt"><div class="opt-h"><div class="box">'+CHK+'</div>'+
-    '<div class="opt-txt"><div class="opt-title">但評估該安全計畫成效堪慮(家長有意願,惟能力/配合/條件受限)<span class="pill flag">降督導</span></div>'+
-    '<div style="font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5">勾選後不自動帶回,改督導確認——權衡加強家庭處遇後帶回,或安置。</div></div></div></div>');
+    '<div class="opt-txt"><div class="opt-title">但評估該安全計畫成效堪慮（家長有意願，惟能力/配合/條件受限）<span class="pill flag">降督導</span></div>'+
+    '<div style="font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5">勾選後不自動帶回，改督導確認——權衡加強家庭處遇後帶回，或安置。</div></div></div></div>');
   pw.querySelector('.opt-h').addEventListener('click',function(){pw.classList.toggle('sel');state.planWeak=pw.classList.contains('sel');updateRet();});
   list.appendChild(pw);
 }
@@ -685,20 +685,20 @@ function updateRet(){
   var note=document.getElementById('retNote'),list=document.getElementById('retList'),res=document.getElementById('retResult'),bias=document.getElementById('retBias');
   if(placedStatus()){
     box.style.display='';
-    note.className='result info show';note.innerHTML='<b>兒少已在'+(state.status==='感化'?'感化教育/矯正中':'安置中')+',返家可行性不適用。</b><div class="sub">'+(state.status==='感化'?'緊急安置不適用,重點放感化期間及出所後處遇銜接。':'不重複啟動緊急安置,改評現安置是否足以因應本案(加害人能否接觸、是否需調整層級)。')+'本層觸發/覆判作風險紀錄與處遇參考。</div>';
+    note.className='result info show';note.innerHTML='<b>兒少已在'+(state.status==='感化'?'感化教育/矯正中':'安置中')+'，返家可行性不適用。</b><div class="sub">'+(state.status==='感化'?'緊急安置不適用，重點放感化期間及出所後處遇銜接。':'不重複啟動緊急安置，改評現安置是否足以因應本案（加害人能否接觸、是否需調整層級）。')+'本層觸發/覆判作風險紀錄與處遇參考。</div>';
     bias.style.display='none';list.style.display='none';res.classList.remove('show');return;
   }
   if(!fired){box.style.display='none';return;}
   box.style.display='';
   if(inc){
-    note.className='result fire show';note.innerHTML='<b>有家長因素觸發,家不是安全的返回對象 → 須安置。</b><div class="sub">返家可行性不適用(1b/7a/7b/8a–c)。</div>';
+    note.className='result fire show';note.innerHTML='<b>有家長因素觸發，家不是安全的返回對象 → 須安置。</b><div class="sub">返家可行性不適用（1b/7a/7b/8a–c）。</div>';
     bias.style.display='none';list.style.display='none';res.classList.remove('show');return;
   }
   note.className='result';note.classList.remove('show');note.innerHTML='';
   bias.style.display='block';list.style.display='';
-  if(state.planWeak){res.className='result warn show';res.innerHTML='<b>安全計畫成效堪慮 → 督導確認。</b><div class="sub">家長有意願但成效/能力受限,不自動帶回;提報督導權衡加強家處遇後帶回,或安置。</div>';}
-  else if(retViable()){res.className='result calm show';res.innerHTML='<b>保護條件具備 → 可帶回。</b><div class="sub">列為保護個案+返家,敘事須載明不安置理由。'+(state.peerPerp?'同儕/同校案:接觸由校方分班、校安、禁接觸約定管理,校外/線上接觸一併納管。':'')+'</div>';}
-  else{res.className='result fire show';res.innerHTML='<b>保護條件未齊 → 傾向安置。</b><div class="sub">家長出面有能力、有具體安全計畫、加害人已無法接觸,三者齊備才宜帶回。</div>';}
+  if(state.planWeak){res.className='result warn show';res.innerHTML='<b>安全計畫成效堪慮 → 督導確認。</b><div class="sub">家長有意願但成效/能力受限，不自動帶回；提報督導權衡加強家處遇後帶回，或安置。</div>';}
+  else if(retViable()){res.className='result calm show';res.innerHTML='<b>保護條件具備 → 可帶回。</b><div class="sub">列為保護個案+返家，敘事須載明不安置理由。'+(state.peerPerp?'同儕/同校案：接觸由校方分班、校安、禁接觸約定管理，校外/線上接觸一併納管。':'')+'</div>';}
+  else{res.className='result fire show';res.innerHTML='<b>保護條件未齊 → 傾向安置。</b><div class="sub">家長出面有能力、有具體安全計畫、加害人已無法接觸，三者齊備才宜帶回。</div>';}
 }
 function decision(){
   var s=cvStats(),fired=trigFired(),rv=retViable(),inc=famIncap();
@@ -738,27 +738,27 @@ function optRow(it,cls,bucket,extraPill){
 
 function renderCv(){
   var box=document.getElementById('cvList');box.innerHTML='';
-  box.appendChild(el('<div class="grp red">人身安全紅旗 · 最先看<span class="gsub">綁架/強迫監禁直接翻盤安置;另兩條提報督導共同決定。</span></div>'));
+  box.appendChild(el('<div class="grp red">人身安全紅旗 · 最先看<span class="gsub">綁架/強迫監禁直接翻盤安置；另兩條提報督導共同決定。</span></div>'));
   REDFLAG.forEach(function(it){
     var cls=it.kind==='flip'?'c-flip':'c-flag';
     var pill=it.kind==='flip'?'<span class="pill flip">直接翻盤</span>':'<span class="pill flag">紅旗·督導確認</span>';
     box.appendChild(optRow(it,cls,'red',pill));
   });
-  box.appendChild(el('<div class="grp red">翻盤檢核 · 家長因素補漏<span class="gsub">24 小時指標未觸發時,這塊的翻盤才當決策;已觸發時改寫進處遇。下列為 24 小時指標沒問到的家長無保護能力事實。</span></div>'));
+  box.appendChild(el('<div class="grp red">翻盤檢核 · 家長因素補漏<span class="gsub">24 小時指標未觸發時，這塊的翻盤才當決策；已觸發時改寫進處遇。下列為 24 小時指標沒問到的家長無保護能力事實。</span></div>'));
   var alt=el('<div class="opt c-flag" id="altCarerOpt"><div class="opt-h"><div class="box">'+CHK+'</div>'+
-    '<div class="opt-txt"><div class="opt-title">本案有適當替代照顧者(非加害人、有能力且願意承接)<span class="pill flag">但書</span></div>'+
-    '<div style="font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5">勾選後,下列家長因素的翻盤降為「須督導確認」,不自動安置;綁架/監禁等重大人身安全不受影響。</div></div></div></div>');
+    '<div class="opt-txt"><div class="opt-title">本案有適當替代照顧者（非加害人、有能力且願意承接）<span class="pill flag">但書</span></div>'+
+    '<div style="font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5">勾選後，下列家長因素的翻盤降為「須督導確認」，不自動安置；綁架/監禁等重大人身安全不受影響。</div></div></div></div>');
   alt.querySelector('.opt-h').addEventListener('click',function(){alt.classList.toggle('sel');state.altCarer=alt.classList.contains('sel');evalCv();});
   box.appendChild(alt);
-  box.appendChild(el('<div class="face">高度條件(任一成立 → 翻盤建議安置)</div>'));
+  box.appendChild(el('<div class="face">高度條件（任一成立 → 翻盤建議安置）</div>'));
   FANPAN_HI.forEach(function(it){box.appendChild(optRow(it,'c-flip','fan'));});
-  box.appendChild(el('<div class="face">中度情形(跨 2 個面向以上 → 須督導確認)</div>'));
+  box.appendChild(el('<div class="face">中度情形（跨 2 個面向以上 → 須督導確認）</div>'));
   var lastFace='';
   FANPAN_MID.forEach(function(it){
     if(it.face!==lastFace){box.appendChild(el('<div class="face" style="color:var(--ink3);font-weight:600">· '+it.face+'面向</div>'));lastFace=it.face;}
     box.appendChild(optRow(it,'c-flag','fan'));
   });
-  box.appendChild(el('<div class="grp amb">處遇與後追參考 · 不影響安置<span class="gsub">24 小時指標沉默的軸:創傷、慢性化、脆弱。勾了帶出草稿落點;畫面提醒不進文書。</span></div>'));
+  box.appendChild(el('<div class="grp amb">處遇與後追參考 · 不影響安置<span class="gsub">24 小時指標沉默的軸：創傷、慢性化、脆弱。勾了帶出草稿落點；畫面提醒不進文書。</span></div>'));
   TEXTURE.forEach(function(it){
     var n=optRow(it,'c-tex','tex');
     n.appendChild(el('<div class="remind">'+it.remind+'</div>'));
@@ -780,16 +780,16 @@ function cvStats(){
 function evalCv(){
   var s=cvStats(),res=document.getElementById('cvResult');
   if(s.flip){
-    var why=[];if(s.hi&&!s.alt)why.push('家長因素達高度');if(s.rFlip)why.push('重大人身安全(綁架/強迫監禁)');
+    var why=[];if(s.hi&&!s.alt)why.push('家長因素達高度');if(s.rFlip)why.push('重大人身安全（綁架/強迫監禁）');
     res.className='result fire show';
-    res.innerHTML='<b>覆判:建議翻盤安置。</b><div class="sub">'+why.join('、')+'。24 小時指標已觸發則一致;未觸發則本層把案件拉回安置。</div>';
+    res.innerHTML='<b>覆判：建議翻盤安置。</b><div class="sub">'+why.join('、')+'。24 小時指標已觸發則一致；未觸發則本層把案件拉回安置。</div>';
   }else if(s.supervise){
-    var f=[];if(s.midFlip)f.push('家長中度跨'+s.midFaces+'面向');if(s.hi&&s.alt)f.push('家長因素達高度,惟已勾替代照顧者');if(s.rFlag)f.push('與加害人同住/嚴重自傷或懷孕無照顧');
+    var f=[];if(s.midFlip)f.push('家長中度跨'+s.midFaces+'面向');if(s.hi&&s.alt)f.push('家長因素達高度，惟已勾替代照顧者');if(s.rFlag)f.push('與加害人同住/嚴重自傷或懷孕無照顧');
     res.className='result warn show';
-    res.innerHTML='<b>覆判:須督導確認。</b><div class="sub">'+f.join(';')+'——不自動安置,提報督導共同決定(安置或加強處遇後帶回)。</div>';
+    res.innerHTML='<b>覆判：須督導確認。</b><div class="sub">'+f.join('；')+'——不自動安置，提報督導共同決定（安置或加強處遇後帶回）。</div>';
   }else if(s.tex.length){
     res.className='result calm show';
-    res.innerHTML='<b>覆判:以處遇與後追參考為主。</b><div class="sub">不影響安置決定;勾選項已備妥草稿落點,寫進處遇與後追。</div>';
+    res.innerHTML='<b>覆判：以處遇與後追參考為主。</b><div class="sub">不影響安置決定；勾選項已備妥草稿落點，寫進處遇與後追。</div>';
   }else res.classList.remove('show');
 }
 
@@ -808,11 +808,11 @@ function evalIbsa(){
   var spread=k.some(function(c){return c.indexOf('C2')===0;});
   var impact=k.some(function(c){return c.indexOf('C3')===0;});
   var p=[];
-  if(contact)p.push('加害人仍可接觸 → 安全前提未成立,先處理接觸風險');
+  if(contact)p.push('加害人仍可接觸 → 安全前提未成立，先處理接觸風險');
   if(spread)p.push('影像擴散 → 蒐證、送性影像處理中心/性影像比對移除計畫下架、勿因威脅再傳');
   if(impact)p.push('衝擊延遲性 → 後追留創傷揭露觀察窗');
   res.className='result warn show';
-  res.innerHTML='<b>數位風險提示(不觸發安置)。</b><div class="sub">'+p.join(';')+'。</div>';
+  res.innerHTML='<b>數位風險提示（不觸發安置）。</b><div class="sub">'+p.join('；')+'。</div>';
 }
 function ibsaActive(){return Object.keys(state.ibsa).some(function(c){return state.ibsa[c];});}
 
@@ -841,28 +841,28 @@ function buildSummary(){
   var trigKeys=Object.keys(state.trig).filter(function(k){return state.trig[k];});
   var d=decision(),s=d.s;
   function line(k,v,cls){box.appendChild(el('<div class="sum-line '+(cls||'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'));}
-  var tlabel={'實體':'實體接觸型','數位':'數位網路型','兼具':'實體+數位'}[state.caseType]||'(未選)';
+  var tlabel={'實體':'實體接觸型','數位':'數位網路型','兼具':'實體+數位'}[state.caseType]||'（未選）';
 
   if(pr==='非屬'){
-    box.appendChild(el('<div class="conclusion exit"><div class="big">傾向非屬性剝削</div><div class="mid">轉介 · 非性剝削處理</div><div class="sm">未達猥褻/性影像門檻。確認後依非性剝削處理(網安/自我保護輔導),本 24 小時安置流程不適用。</div></div>'));
+    box.appendChild(el('<div class="conclusion exit"><div class="big">傾向非屬性剝削</div><div class="mid">轉介 · 非性剝削處理</div><div class="sm">未達猥褻/性影像門檻。確認後依非性剝削處理（網安/自我保護輔導），本 24 小時安置流程不適用。</div></div>'));
     buildDraft();return;
   }
 
   var di=dispInfo(d);
   box.appendChild(el('<div class="conclusion '+di.cls+'"><div class="big">'+di.txt+'</div><div class="mid">'+(d.listed?'列為保護個案':'不列為保護個案')+'</div>'+
-    (pr==='待確認'?'<div class="sm">屬性待確認:影像達門檻但未見剝削要素,疑自拍/合意,先釐清有無隱藏誘騙/脅迫/散布。</div>':'')+'</div>'));
+    (pr==='待確認'?'<div class="sm">屬性待確認：影像達門檻但未見剝削要素，疑自拍/合意，先釐清有無隱藏誘騙/脅迫/散布。</div>':'')+'</div>'));
 
   line('案件型態',tlabel);
-  line('案件性質',!routeDone?'(快篩未完成)':((contact?'涉性交/猥褻接觸,走減述':'不走減述')+(vuln?';競合兒少權法最佳利益':'')));
-  if(state.status)line('當前狀態',{'在家':'在家/社區','已安置':'已在安置中(返家可行性不適用)','感化':'感化教育/矯正中(緊急安置不適用)'}[state.status]);
-  line('法定觸發',(d.fired?'已觸發('+trigKeys.length+'項):'+trigKeys.join('、'):'未勾選任何觸發項')+(d.placed?' · 作風險紀錄用':''));
+  line('案件性質',!routeDone?'（快篩未完成）':((contact?'涉性交/猥褻接觸，走減述':'不走減述')+(vuln?'；競合兒少權法最佳利益':'')));
+  if(state.status)line('當前狀態',{'在家':'在家/社區','已安置':'已在安置中（返家可行性不適用）','感化':'感化教育/矯正中（緊急安置不適用）'}[state.status]);
+  line('法定觸發',(d.fired?'已觸發（'+trigKeys.length+'項）：'+trigKeys.join('、'):'未勾選任何觸發項')+(d.placed?' · 作風險紀錄用':''));
   var cv;
-  if(s.flip)cv='翻盤建議安置('+[(s.hi&&!s.alt)?'家長高度':'',s.rFlip?'重大人身安全':''].filter(Boolean).join('、')+')';
-  else if(s.supervise)cv='須督導確認('+[s.midFlip?'家長中度跨'+s.midFaces+'面向':'',(s.hi&&s.alt)?'家長高度但有替代照顧者':'',s.rFlag?'紅旗':''].filter(Boolean).join('、')+')';
-  else if(s.tex.length)cv='以處遇與後追參考為主('+s.tex.map(function(t){return t.c;}).join('、')+')';
-  else cv='(未評)';
+  if(s.flip)cv='翻盤建議安置（'+[(s.hi&&!s.alt)?'家長高度':'',s.rFlip?'重大人身安全':''].filter(Boolean).join('、')+'）';
+  else if(s.supervise)cv='須督導確認（'+[s.midFlip?'家長中度跨'+s.midFaces+'面向':'',(s.hi&&s.alt)?'家長高度但有替代照顧者':'',s.rFlag?'紅旗':''].filter(Boolean).join('、')+'）';
+  else if(s.tex.length)cv='以處遇與後追參考為主（'+s.tex.map(function(t){return t.c;}).join('、')+'）';
+  else cv='（未評）';
   line('危機覆判',cv+(d.placed?' · 供現安置/出所處遇參考':''));
-  if(d.placed)line('返家可行性','不適用(兒少不在家)');
+  if(d.placed)line('返家可行性','不適用（兒少不在家）');
   else if(d.fired&&!s.flip){
     var rt=d.broughtBack?'保護條件具備 → 可帶回返家':(d.supervise?(state.planWeak?'安全計畫成效堪慮 → 督導確認':'家長因素 → 督導確認'):'保護條件未齊 → 傾向安置');
     line('返家可行性',rt,d.broughtBack?'calm':'');
@@ -870,7 +870,7 @@ function buildSummary(){
   if(ibsaActive()){
     var k=Object.keys(state.ibsa).filter(function(c){return state.ibsa[c];});
     var lab=[k.some(function(c){return c.indexOf('C1')===0;})?'接觸性':'',k.some(function(c){return c.indexOf('C2')===0;})?'擴散性':'',k.some(function(c){return c.indexOf('C3')===0;})?'衝擊性':''].filter(Boolean).join('、');
-    line('數位風險(IBSA)',lab+' — 不觸發安置,列處遇/後追');
+    line('數位風險（IBSA）',lab+' — 不觸發安置，列處遇/後追');
   }
   buildDraft();
 }
@@ -882,27 +882,27 @@ function buildDraft(){
   var safety=TEXTURE.filter(function(it){return it.at==='safety'&&state.tex[it.c];});
   var parent=TEXTURE.filter(function(it){return it.at==='parent'&&state.tex[it.c];});
   if(safety.length||ibsaActive()){
-    L.push('（一)人身安全議題');
+    L.push('（一）人身安全議題');
     safety.forEach(function(it){L.push(it.open+'＿＿＿＿。');});
     if(ibsaActive()){
       var ib=[];IBSA.forEach(function(g){g.items.forEach(function(it){if(state.ibsa[it.c])ib.push(it.t);});});
-      L.push('數位風險評估:'+ib.join(';')+'(此處依實際勾選內容帶入,請再依實際個案狀況修改)。');
+      L.push('數位風險評估：'+ib.join('；')+'（此處依實際勾選內容帶入，請再依實際個案狀況修改）。');
     }
     L.push('');
   }
   if(parent.length){
-    L.push('（三)親職教養議題');
+    L.push('（三）親職教養議題');
     parent.forEach(function(it){L.push(it.open+'＿＿＿＿。');});
     L.push('');
   }
   L.push('六、本案後續處置');
-  var s1=d.fired?'指出案主有下列危險因素:'+trigTexts.join('、'):'未指出危險因素';
+  var s1=d.fired?'指出案主有下列危險因素：'+trigTexts.join('、'):'未指出危險因素';
   var disp;
-  if(d.reframe)disp=(state.status==='感化'?'兒少現於感化教育/矯正中，緊急安置不適用；本案以性剝削被害處遇、列為保護個案，並銜接感化期間及出所後之安全計畫與追蹤為主。':'兒少現於安置中，不重複啟動緊急安置；評估現安置是否足以因應本案風險(加害人能否接觸、是否需調整安置層級或類型)，並列為保護個案續處遇。');
+  if(d.reframe)disp=(state.status==='感化'?'兒少現於感化教育/矯正中，緊急安置不適用；本案以性剝削被害處遇、列為保護個案，並銜接感化期間及出所後之安全計畫與追蹤為主。':'兒少現於安置中，不重複啟動緊急安置；評估現安置是否足以因應本案風險（加害人能否接觸、是否需調整安置層級或類型），並列為保護個案續處遇。');
   else if(d.place)disp='評估有安置需求，啟動緊急安置。';
-  else if(d.supervise)disp='家長有保護意願惟安全計畫成效/能力堪慮，提報督導共同確認後續處置(加強家庭處遇後帶回 或 安置)。';
+  else if(d.supervise)disp='家長有保護意願惟安全計畫成效/能力堪慮，提報督導共同確認後續處置（加強家庭處遇後帶回 或 安置）。';
   else if(d.broughtBack&&d.listed)disp='評估家庭具保護功能，列為保護個案後交付案〔父／母〕或其他適當之人帶回，開案輔導追蹤。';
-  else if(d.broughtBack)disp='評估家庭具保護功能，且未達性剝削保護個案要件(O1–O6 未成立)，交付案〔父／母〕或其他適當之人帶回，不列為保護個案，轉介相關資源處理。影像散布部分協助移除，並留意是否升高為性勒索或再犯；如有，回歸性剝削保護程序。';
+  else if(d.broughtBack)disp='評估家庭具保護功能，且未達性剝削保護個案要件（O1–O6 未成立），交付案〔父／母〕或其他適當之人帶回，不列為保護個案，轉介相關資源處理。影像散布部分協助移除，並留意是否升高為性勒索或再犯；如有，回歸性剝削保護程序。';
   else if(d.listed)disp='交付案〔父／母〕或其他適當之人帶回，開案輔導追蹤。';
   else disp='視需求轉介相關服務資源。';
   L.push('本案經 24 小時安置評估指標〔'+s1+'〕，評估'+(d.listed?'列為':'不列為')+'保護個案。'+disp);
@@ -912,7 +912,7 @@ function buildDraft(){
     FANPAN_MID.forEach(function(it){if(state.fan[it.c])cvChk.push(it.t);});
     REDFLAG.forEach(function(it){if(state.red[it.c])cvChk.push(it.t);});
     if(cvChk.length)L.push('另就危機覆判勾選之家庭/人身安全因素〔'+cvChk.join('、')+'〕，後續處遇與訪視應持續關注。');
-    if(state.peerPerp)L.push('加害人為同儕/同校，加害人接觸之管理由校方(分班、校安、禁止接觸約定)處理，並就校外、線上接觸一併納管，非以安置處理。');
+    if(state.peerPerp)L.push('加害人為同儕/同校，加害人接觸之管理由校方（分班、校安、禁止接觸約定）處理，並就校外、線上接觸一併納管，非以安置處理。');
   }
   document.getElementById('draft').value=L.join('\n');
 }
@@ -925,19 +925,19 @@ function go(s){
   document.getElementById('backBtn').style.visibility=s===0?'hidden':'visible';
   var nb=document.getElementById('nextBtn');
   if(s===1){var tn=document.getElementById('trigNote');
-    if(state.caseType==='數位'){tn.className='result info show';tn.innerHTML='純性影像案:指標多會勾到(尤其 1a 未滿12)。這是脆弱性訊號,不是安置命令——安置只在家庭無法保護或加害人仍能接觸時才對,否則走返家可行性帶回。';}
+    if(state.caseType==='數位'){tn.className='result info show';tn.innerHTML='純性影像案：指標多會勾到（尤其 1a 未滿12）。這是脆弱性訊號，不是安置命令——安置只在家庭無法保護或加害人仍能接觸時才對，否則走返家可行性帶回。';}
     else tn.classList.remove('show');}
   if(s===2)document.getElementById('texCarry').innerHTML=cvCarry();
   if(s===3){var nt=document.getElementById('ibsaNote');
-    if(state.caseType==='實體'){nt.className='result info show';nt.innerHTML='純實體接觸型,本層多半可略過(無線上影像/接觸風險)。如仍有數位元素再勾。';}
+    if(state.caseType==='實體'){nt.className='result info show';nt.innerHTML='純實體接觸型，本層多半可略過（無線上影像/接觸風險）。如仍有數位元素再勾。';}
     else nt.classList.remove('show');}
   if(s===TOTAL-1){nb.textContent='完成';buildSummary();}else nb.textContent='下一步';
   window.scrollTo({top:0});
 }
 function cvCarry(){
   var keys=Object.keys(state.trig).filter(function(k){return state.trig[k];});
-  if(keys.length)return '24 小時指標已勾 '+keys.length+' 項 → 已進入安置評估。覆判這層補家長因素的漏(可翻盤)、畫處遇輪廓、攔重大人身安全。';
-  return '24 小時指標未勾任何項 → 翻盤檢核特別重要:看家長因素/重大人身安全有沒有把案件拉回安置。';
+  if(keys.length)return '24 小時指標已勾 '+keys.length+' 項 → 已進入安置評估。覆判這層補家長因素的漏（可翻盤）、畫處遇輪廓、攔重大人身安全。';
+  return '24 小時指標未勾任何項 → 翻盤檢核特別重要：看家長因素/重大人身安全有沒有把案件拉回安置。';
 }
 document.getElementById('nextBtn').addEventListener('click',function(){if(state.step<TOTAL-1)go(state.step+1);});
 document.getElementById('backBtn').addEventListener('click',function(){go(state.step-1);});
@@ -948,7 +948,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){
   var b=this;b.textContent='已複製';setTimeout(function(){b.textContent='複製草稿';},1400);
 });
 document.getElementById('resetBtn').addEventListener('click',function(){
-  if(!confirm('清除所有勾選,重新開始?'))return;
+  if(!confirm('清除所有勾選，重新開始？'))return;
   state={caseType:'',prop:'',pa:{},pb:{},pc:{},status:'',route:{},trig:{},ret:{},peerPerp:false,planWeak:false,fan:{},altCarer:false,tex:{},red:{},prot:{},ibsa:{},recov:{},ind5:{b:{},a:{},driver:''},step:0};
   renderRoute();renderProp();renderTrig();wireInd5();renderCv();renderIbsa();renderProtect();renderRet();
   ['caseTypeSeg','propSeg','statusSeg'].forEach(function(id){document.querySelectorAll('#'+id+' button').forEach(function(x){x.className='';});});
