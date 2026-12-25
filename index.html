@@ -505,6 +505,9 @@ function propResult(){
   }
   return '';
 }
+function pendingText(){
+  return any(state.pa)?'影像達門檻但未見剝削要素，疑自拍/合意，先釐清有無隱藏誘騙/脅迫/散布':'有剝削要素但影像未達門檻，先釐清有無其他影像、語音或物品，以及誘騙是否仍在進行';
+}
 function showEl(id,on){var e=document.getElementById(id);if(e)e.style.display=on?'':'none';}
 function placedStatus(){return state.status==='已安置'||state.status==='感化';}
 function evalRoute(){
@@ -530,7 +533,7 @@ function evalRoute(){
   var contact=(r.q2==='yes'),vuln=(r.q1==='yes');
   var tlabel={'實體':'實體接觸型','數位':'數位網路型','兼具':'實體+數位'}[ct];
   var parts=[];
-  parts.push('屬性：'+(pr==='待確認'?'待確認（影像達門檻但未見剝削要素，疑自拍/合意，須再釐清）':'屬性剝削'));
+  parts.push('屬性：'+(pr==='待確認'?'待確認（'+pendingText()+'）':'屬性剝削'));
   if(state.status){
     parts.push('狀態：'+{'在家':'在家/社區','已安置':'已在安置中','感化':'感化教育/矯正中'}[state.status]);
     if(state.status==='已安置')parts.push('已安置 → 不重複啟動緊急安置，改評現安置是否足以因應本案，返家可行性不適用');
@@ -896,7 +899,7 @@ function buildSummary(){
 
   var di=dispInfo(d);
   box.appendChild(el('<div class="conclusion '+di.cls+'"><div class="big">'+di.txt+'</div><div class="mid">'+(d.listed?'列為保護個案':'不列為保護個案')+'</div>'+
-    (pr==='待確認'?'<div class="sm">屬性待確認：影像達門檻但未見剝削要素，疑自拍/合意，先釐清有無隱藏誘騙/脅迫/散布。</div>':'')+'</div>'));
+    (pr==='待確認'?'<div class="sm">屬性待確認：'+pendingText()+'。</div>':'')+'</div>'));
 
   if(d.unlisted)line('不列保說明','成立要件：'+protTexts().join('、')+'。理由與承接已填，見草稿。');
   line('案件型態',tlabel);
@@ -922,6 +925,10 @@ function buildSummary(){
   buildDraft();
 }
 function buildDraft(){
+  if(propResult()==='非屬'){
+    document.getElementById('draft').value='六、本案後續處置\n本案經評估非屬兒少性剝削，理由：＿＿＿＿。24 小時安置流程不適用，依需求轉介＿＿＿＿。';
+    return;
+  }
   var trigTexts=[];
   TRIG.forEach(function(g){g.items.forEach(function(it){if(state.trig[it.c])trigTexts.push(it.t);});});
   var d=decision();
@@ -947,6 +954,7 @@ function buildDraft(){
   var disp;
   if(d.reframe)disp=(state.status==='感化'?'兒少現於感化教育/矯正中，緊急安置不適用；本案以性剝削被害處遇、列為保護個案，並銜接感化期間及出所後之安全計畫與追蹤為主。':'兒少現於安置中，不重複啟動緊急安置；評估現安置是否足以因應本案風險（加害人能否接觸、是否需調整安置層級或類型），並列為保護個案續處遇。');
   else if(d.place)disp='評估有安置需求，啟動緊急安置。';
+  else if(d.supervise&&!state.planWeak)disp='本案有須督導確認之家庭或人身安全因素，提報督導共同確認後續處置（加強家庭處遇後帶回 或 安置）。';
   else if(d.supervise)disp='家長有保護意願惟安全計畫成效/能力堪慮，提報督導共同確認後續處置（加強家庭處遇後帶回 或 安置）。';
   else if(d.unlisted)disp='成立要件為〔'+protTexts().join('、')+'〕，不列為保護個案之理由：'+endStop(state.unlist.why)+'。上開風險之承接：'+endStop(state.unlist.who)+'。交付案〔父／母〕或其他適當之人帶回，如有新增散布、威脅、再次接觸或自傷情形，重新通報並評估列為保護個案。';
   else if(d.broughtBack&&d.listed)disp='評估家庭具保護功能，列為保護個案後交付案〔父／母〕或其他適當之人帶回，開案輔導追蹤。';
