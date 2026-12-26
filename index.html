@@ -313,6 +313,7 @@
   <div class="recov" id="protectBox">
     <div class="rl">列為保護個案要件（數位手冊 · 任一成立原則列為；達安置者必列）</div>
     <div id="protectList"></div>
+    <div class="result warn" id="protHint" role="status"></div>
     <div id="unlistBox" style="display:none">
       <div class="opt c-flag" id="unlistOpt"><div class="opt-h"><div class="box"></div>
         <div class="opt-txt"><div class="opt-title">要件成立，但評估不列為保護個案<span class="pill flag">須寫明</span></div>
@@ -372,7 +373,7 @@ var PROP_C=[{c:"C1",t:"另有實體對價、坐檯陪酒，或性交/猥褻接�
 
 var TRIG=[
  {grp:"（一）兒童少年風險因素",items:[
-  {c:"1a",t:"未滿 12 歲（實歲）",pill:"now",tip:"核對年齡/身分，曾有冒用或誤植。未滿 12 歲若家長不出面，不必考慮其他因素直接安置。純性影像案：1a 一定勾，但這是脆弱性訊號不是安置命令——若家庭具保護功能、加害人已無法接觸，正解是阻斷加害人接觸+在家支持，經返家可行性帶回，而非離家安置。"},
+  {c:"1a",t:"12 歲以下（實歲）",pill:"now",tip:"核對年齡/身分，曾有冒用或誤植。12 歲以下若家長不出面，不必考慮其他因素直接安置。純性影像案：1a 一定勾，但這是脆弱性訊號不是安置命令——若家庭具保護功能、加害人已無法接觸，正解是阻斷加害人接觸+在家支持，經返家可行性帶回，而非離家安置。"},
   {c:"1b",t:"滿 12 歲，但家長/主要照顧者未出面處理",pill:"gray",
     j:["除外：家長在國外/外縣市/工作等不可抗力，且有其他成年親屬到場 → 可不安置。","『到場』≠『會保護』；到場卻否認、到場卻無作為，不算解除。"]},
   {c:"2a",t:"中輟（中離）",note:"未請假/不明原因未到校達 3 日以上，或轉學未報到。"},
@@ -864,6 +865,16 @@ function wireUnlist(){
     document.getElementById(x[0]).addEventListener('input',function(){state.unlist[x[1]]=this.value;buildSummary();});
   });
 }
+function updateProtHint(){
+  var need=[],dig=(state.caseType==='數位'||state.caseType==='兼具');
+  if(dig&&state.prop==='需判別'){
+    if(state.pb.B2&&!state.prot.O2)need.push('STEP 1 勾了「遭誘騙、情感操控、脅迫或性勒索」，這裡的「遭到誘拐、脅迫或勒索」沒有勾');
+    if(state.pb.B3&&!state.prot.O1)need.push('STEP 1 勾了「成年人涉入，或明顯權力不對等」，這裡的「有成年人涉入」沒有勾');
+  }
+  var n=document.getElementById('protHint');
+  n.className='result warn'+(need.length?' show':'');
+  n.innerHTML=need.length?'<b>請再確認要件有沒有漏勾。</b><div class="sub">'+need.join('；')+'。確認不成立就不用勾，這則提醒不影響結論。</div>':'';
+}
 function updateUnlist(d){
   showEl('unlistBox',d.canUnlist);
   showEl('unlistFields',d.canUnlist&&state.unlist.on);
@@ -888,7 +899,7 @@ function buildSummary(){
   var contact=(r.q2==='yes'),vuln=(r.q1==='yes'),pr=propResult();
   var trigKeys=Object.keys(state.trig).filter(function(k){return state.trig[k];});
   var d=decision(),s=d.s;
-  updateUnlist(d);
+  updateUnlist(d);updateProtHint();
   function line(k,v,cls){box.appendChild(el('<div class="sum-line '+(cls||'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'));}
   var tlabel={'實體':'實體接觸型','數位':'數位網路型','兼具':'實體+數位'}[state.caseType]||'（未選）';
 
@@ -981,7 +992,7 @@ function go(s){
   document.getElementById('backBtn').style.visibility=s===0?'hidden':'visible';
   var nb=document.getElementById('nextBtn');
   if(s===1){var tn=document.getElementById('trigNote');
-    if(state.caseType==='數位'){tn.className='result info show';tn.innerHTML='純性影像案：指標多會勾到（尤其 1a 未滿12）。這是脆弱性訊號，不是安置命令——安置只在家庭無法保護或加害人仍能接觸時才對，否則走返家可行性帶回。';}
+    if(state.caseType==='數位'){tn.className='result info show';tn.innerHTML='純性影像案：指標多會勾到（尤其 1a 12歲以下）。這是脆弱性訊號，不是安置命令——安置只在家庭無法保護或加害人仍能接觸時才對，否則走返家可行性帶回。';}
     else tn.classList.remove('show');}
   if(s===2)document.getElementById('texCarry').innerHTML=cvCarry();
   if(s===3){var nt=document.getElementById('ibsaNote');
