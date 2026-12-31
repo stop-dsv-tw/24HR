@@ -384,7 +384,9 @@ var TRIG=[
     j:["看肢體訊號：焦躁、摳手指、發抖、口語與反應不一致、不恰當傻笑。","主觀『不怕』不等於安全——兒少未必意識到危機。"]},
   {c:"5",t:"對剝削者或色情行業高度認同",pill:"gray",ind5:true},
   {c:"6a",t:"前有因遭受性剝削被救援之經驗",note:"先查系統前案；查不到再問是否遇過臨檢、被社會局安置過。",j:["多次被救援仍返回，亦為認同度/陷落深度的行為表現，評估指標5 時併同參酌。"]},
-  {c:"6b",t:"曾多次遭受性剝削，但從未被救援",note:"反覆確認有無未通報、未開案之兒保案件與未揭露家暴。"}
+  {c:"6b",t:"曾多次遭受性剝削，但從未被救援",pill:"gray",
+    j:["算多次：中間停過又回去，或換了業者。","不算多次：同一處持續至今、沒有中斷，屬延續性。這種情形不勾 6b，改在 STEP 3 勾「剝削已慢性化」，並寫明從何時開始、多久一次。","以上界線是製作者的實務判讀，手冊沒有定義「多次」。"],
+    note:"反覆確認有無未通報、未開案之兒保案件與未揭露家暴。"}
  ]},
  {grp:"（二）家長 / 主要照顧者風險因素",items:[
   {c:"7a",t:"家長為性剝削媒介，事後收取金錢",note:"媒介含介紹、利用、引薦。"},
@@ -425,7 +427,7 @@ var TEXTURE=[
     remind:"<b>提醒：</b>處遇納入創傷知情觀點",
     open:"案主過往受虐經驗：",at:"safety"},
   {c:"T3",t:"剝削已慢性化（持續/不止一次/曾擔任媒介）",
-    remind:"<b>提醒：</b>再涉入風險較高，提高後追密度",
+    remind:"<b>提醒：</b>再涉入風險較高，提高後追密度。寫明從何時開始、多久一次。遭受性剝削時間逾 3 至 6 個月，手冊列為 72 小時評估時優先考量繼續安置的情形（新法工作手冊第 42、45 頁）",
     open:"本案非單一偶發，",at:"safety"},
   {c:"T4",t:"家庭脆弱因素（小爸媽/父母衝突/精神或重大醫療）",
     remind:"<b>提醒：</b>評估親職功能影響，轉介脆弱家庭或家庭處遇方案",
@@ -781,7 +783,7 @@ function renderCv(){
     if(it.face!==lastFace){box.appendChild(el('<div class="face" style="color:var(--ink3);font-weight:600">· '+it.face+'面向</div>'));lastFace=it.face;}
     box.appendChild(optRow(it,'c-flag','fan'));
   });
-  box.appendChild(el('<div class="grp amb">處遇與後追參考 · 不影響安置<span class="gsub">24 小時指標沉默的軸：創傷、慢性化、脆弱。勾了帶出草稿落點；畫面提醒不進文書。</span></div>'));
+  box.appendChild(el('<div class="grp amb">處遇與後追參考 · 不影響 24 小時安置判斷<span class="gsub">24 小時指標沉默的軸：創傷、慢性化、脆弱。勾了帶出草稿落點；畫面提醒不進文書。</span></div>'));
   TEXTURE.forEach(function(it){
     var n=optRow(it,'c-tex','tex');
     n.appendChild(el('<div class="remind">'+it.remind+'</div>'));
